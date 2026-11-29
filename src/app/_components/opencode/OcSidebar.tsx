@@ -1,5 +1,7 @@
 import React from "react";
+import type { GitInfo } from "@/lib/git-info";
 import { profileLinks } from "../home/profile";
+import { GitSegments } from "../agent/StatusLine";
 
 /**
  * Right-hand session sidebar, after opencode's routes/session/sidebar.tsx:
@@ -10,10 +12,12 @@ import { profileLinks } from "../home/profile";
 export default function OcSidebar({
   model,
   turns,
+  git = { branch: "main" },
 }: {
   model: string;
   /** Prompts sent so far; drives the (fake) token count. */
   turns: number;
+  git?: GitInfo;
 }) {
   const tokens = 41_000 + turns * 1_337;
   const percent = Math.round((tokens / 1_000_000) * 100);
@@ -74,6 +78,9 @@ export default function OcSidebar({
 
       <footer className="space-y-1 pt-4 text-xs text-(--ctp-overlay0)">
         <p>~/dev/jordangarcia.me</p>
+        <p className="flex flex-wrap items-center">
+          <GitSegments git={git} />
+        </p>
         <p>
           <span className="text-(--ctp-green)">•</span> {model}
         </p>

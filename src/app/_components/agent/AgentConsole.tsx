@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import AgentStatusBar from "./AgentStatusBar";
 import type { AgentArticle } from "./AgentTerminal";
+import type { GitInfo } from "@/lib/git-info";
 import type { Reply } from "./agent-commands";
 import { useAgentSession } from "./useAgentSession";
 
@@ -18,11 +19,13 @@ export default function AgentConsole({
   articles,
   onCycle,
   onConfig = () => undefined,
+  git = { branch: "main" },
 }: {
   articles: AgentArticle[];
   onCycle: () => void;
   /** Opens the theme menu (the "config" command). */
   onConfig?: (tab?: "theme" | "font") => void;
+  git?: GitInfo;
 }) {
   const { turns, value, setValue, model, submit, onKeyDown, endRef } =
     useAgentSession({
@@ -68,6 +71,7 @@ export default function AgentConsole({
         onKeyDown={onKeyDown}
         model={model}
         onConfig={onConfig}
+        git={git}
       />
     </>
   );

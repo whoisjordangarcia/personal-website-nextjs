@@ -3,10 +3,12 @@
 import Link from "next/link";
 import React from "react";
 import type { AgentArticle } from "../agent/AgentTerminal";
+import type { GitInfo } from "@/lib/git-info";
 import type { Reply } from "../agent/agent-commands";
 import { useAgentSession } from "../agent/useAgentSession";
 import OcLoader, { OcScanner } from "./OcLoader";
 import OcSidebar from "./OcSidebar";
+import { GitSegments, LinksRow, Sep } from "../agent/StatusLine";
 import { OcMeta, OcTool, OcUser } from "./OpencodeTranscript";
 
 type Mode = "build" | "plan";
@@ -19,11 +21,13 @@ export default function OpencodeConsole({
   articles,
   onCycle,
   onConfig = () => undefined,
+  git = { branch: "main" },
 }: {
   articles: AgentArticle[];
   onCycle: () => void;
   /** Opens the theme menu (the "config" command). */
   onConfig?: (tab?: "theme" | "font") => void;
+  git?: GitInfo;
 }) {
   const { turns, value, setValue, busy, model, submit, onKeyDown, endRef } =
     useAgentSession({ articles, onCycle, onConfig, thinkMs: OC_THINK_MS });
@@ -60,7 +64,7 @@ export default function OpencodeConsole({
         <div ref={endRef} className="scroll-mb-52" />
       </div>
 
-      <OcSidebar model={model} turns={turns.length} />
+      <OcSidebar model={model} turns={turns.length} git={git} />
 
       <div className="fixed right-0 bottom-(--kb,0px) left-0 z-40 bg-(--ctp-base) px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-8 md:right-[34ch] lg:right-[42ch]">
         <form
@@ -106,8 +110,10 @@ export default function OpencodeConsole({
                 <span>esc interrupt</span>
               </span>
             ) : (
-              <span>
-                <span className="text-(--ctp-text)">{model}</span> · jordan
+              <span className="flex flex-wrap items-center gap-y-1">
+                <span className="text-(--ctp-text)">{model}</span>
+                <Sep />
+                <GitSegments git={git} />
               </span>
             )}
           </div>
@@ -130,6 +136,9 @@ export default function OpencodeConsole({
               &nbsp;switch skin
             </button>
           </div>
+        </div>
+        <div className="mt-1 md:hidden">
+          <LinksRow />
         </div>
       </div>
     </>

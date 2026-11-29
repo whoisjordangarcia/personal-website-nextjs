@@ -1,5 +1,7 @@
 import React from "react";
+import { env } from "@/env";
 import { getAllArticles } from "@/lib/articles";
+import { gitInfoFrom } from "@/lib/git-info";
 import AgentTerminal from "./_components/agent/AgentTerminal";
 import HomeVariant from "./_components/HomeVariant";
 import OpencodeTranscript from "./_components/opencode/OpencodeTranscript";
@@ -22,6 +24,7 @@ export default async function Home({
         agent={<AgentTerminal articles={articles} />}
         opencode={<OpencodeTranscript articles={articles} />}
         articles={articles}
+        git={gitInfoFrom(env)}
       />
     </main>
   );

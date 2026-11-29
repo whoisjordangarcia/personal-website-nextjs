@@ -7,6 +7,7 @@ import OpencodeConsole from "./opencode/OpencodeConsole";
 import ConfigMenu, { type ConfigTab } from "./theme/ConfigMenu";
 import { syncThemeColor } from "./theme/theme";
 import { useKeyboardInset } from "./useKeyboardInset";
+import type { GitInfo } from "@/lib/git-info";
 
 export type Variant = "agent" | "opencode";
 /** Shift+Tab order. */
@@ -49,6 +50,7 @@ export default function HomeVariant({
   agent,
   opencode,
   articles,
+  git,
 }: {
   /** What the server rendered (from ?ui=); hydration starts here. */
   initial: Variant;
@@ -56,6 +58,8 @@ export default function HomeVariant({
   opencode: React.ReactNode;
   /** For the interactive prompt's "ls" / "open" commands. */
   articles: AgentArticle[];
+  /** Deployment branch / PR / commit for the status lines. */
+  git: GitInfo;
 }) {
   const variant = React.useSyncExternalStore(
     subscribe,
@@ -115,6 +119,7 @@ export default function HomeVariant({
             articles={articles}
             onCycle={cycle}
             onConfig={openConfig}
+            git={git}
           />
         </>
       ) : (
@@ -124,6 +129,7 @@ export default function HomeVariant({
             articles={articles}
             onCycle={cycle}
             onConfig={openConfig}
+            git={git}
           />
         </>
       )}

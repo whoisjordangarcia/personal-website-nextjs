@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import type { GitInfo } from "@/lib/git-info";
+import { GitSegments, LinksRow, Sep } from "./StatusLine";
 
 /** Fixed bottom chrome for the agent skin: input box, status line, mode hint. */
 export default function AgentStatusBar({
@@ -11,6 +13,7 @@ export default function AgentStatusBar({
   onKeyDown,
   model,
   onConfig,
+  git,
 }: {
   onCycle: () => void;
   value: string;
@@ -21,6 +24,7 @@ export default function AgentStatusBar({
   model: string;
   /** Opens the theme menu. */
   onConfig: () => void;
+  git: GitInfo;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -63,18 +67,23 @@ export default function AgentStatusBar({
           className="min-w-0 flex-1 bg-transparent text-base text-(--ctp-text) caret-(--ctp-rosewater) outline-none placeholder:text-(--ctp-surface2) sm:text-[0.95rem]"
         />
       </form>
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-(--ctp-overlay0)">
+      <div className="mt-1.5 flex flex-wrap items-center gap-y-1 text-xs text-(--ctp-overlay0)">
         <span className="text-(--ctp-mauve)">{model}</span>
-        <span>│</span>
+        <Sep />
         <span>$0.00</span>
-        <span>│</span>
+        <Sep />
         <ContextMeter used={0.04} tokens="41k" />
-        <span>│</span>
+        <Sep />
         <span className="hidden sm:inline">~/dev/jordangarcia.me</span>
-        <span className="hidden sm:inline">│</span>
-        <span className="text-(--ctp-mauve)">main</span>
-        <span>│</span>
+        <span className="hidden sm:inline">
+          <Sep />
+        </span>
+        <GitSegments git={git} />
+        <Sep />
         <span>Palm Beach{time ? ` ${time}` : ""}</span>
+      </div>
+      <div className="mt-1">
+        <LinksRow />
       </div>
       <div className="mt-0.5 flex flex-wrap items-center gap-x-4">
         <button
