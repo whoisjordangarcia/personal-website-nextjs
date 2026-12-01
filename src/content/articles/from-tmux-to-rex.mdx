@@ -1,0 +1,73 @@
+---
+title: From tmux to Rex — Why I Keep Coming Back to the Terminal
+slug: from-tmux-to-rex
+date: "2026-12-01"
+description: How my terminal went from the place I did the work to the place I hand it off, from tmux and ChatGPT to Claude Code, OpenCode, Ghostty, herdr, a detour through the browser, building my own, and finally Rex.
+readingTime: 7
+---
+
+I&apos;ve spent most of my career in a terminal. What changed recently isn&apos;t the terminal. It&apos;s who else is working in it.
+
+This is the path my setup took, roughly in order. Not a recommendation list; a record of what each tool fixed, and what it left for the next one.
+
+## The terminal as a workspace
+
+For a long time the terminal was simply where the work happened. tmux for sessions, Neovim for editing, one named session per project. I wrote about that setup in [tmux — The Way I Actually Use It](/articles/tmux-the-way-i-actually-use-it), and the core idea still holds: a session per project makes switching context intentional.
+
+Everything that wasn&apos;t code (docs, questions, rubber-ducking) lived in a browser tab.
+
+## The chat tab
+
+ChatGPT was the first AI tool that stuck, and it lived in that browser tab. Paste in a function, ask what&apos;s wrong, paste the answer back.
+
+It was genuinely useful for explanations and first drafts. The friction was structural: the code lived in the terminal, the conversation lived in the browser, and I was the clipboard between them. The model never saw the repo, the test output, or the error I was actually staring at.
+
+## The agent moved into the terminal
+
+Claude Code changed the shape of the work. The agent runs where the code is: it reads the repo, runs the tests, sees the stack trace, and proposes the change in context. I stopped copying things between windows and started describing outcomes.
+
+The terminal went from a place I typed commands to a place I delegated tasks.
+
+OpenCode came next: open source, model-agnostic, with a TUI I like enough that this site&apos;s second skin borrows its sidebar and scanner. Having more than one agent mattered less for which model is best and more for having the right tool for the job.
+
+## A faster terminal
+
+When you watch agents stream output all day, the terminal emulator stops being a detail. Ghostty is native, fast, configured with a plain text file, and renders text well enough that I notice when I&apos;m not using it.
+
+## Multiplexing agents, not shells
+
+tmux was built to manage shells. With a few agents running at once, the question I kept asking changed from &quot;which window is my dev server in?&quot; to &quot;which agent needs me right now?&quot; tmux can&apos;t answer that.
+
+herdr was the first tool I used that could. It&apos;s tmux-shaped but agent-aware: panes show whether the agent inside is working, done or waiting on me, and sessions keep running when I close the laptop.
+
+## The browser detour
+
+At one point my agent work drifted back into a browser, just not the chat-tab kind. Web-based control planes like T3 Code drive the coding agents already running on your machine from one interface on desktop, web or phone. Starting a task at my desk and approving the next step from the couch is a genuinely nice trick.
+
+But I always transitioned back to the terminal. That&apos;s where the editor is, where the shell is, where the tests run and where my muscle memory lives. A web view of an agent is a window onto the work; the terminal is the work.
+
+## Building my own
+
+The terminal I wanted didn&apos;t quite exist, so I started building it: ghostmux. It&apos;s built on ghostvt, the terminal core underneath Ghostty, and it&apos;s shaped around how I actually work now: sessions grouped by project, with an agent running in each one.
+
+Building on Ghostty&apos;s core means I don&apos;t have to solve terminal emulation, which is the hard part, and can spend all my time on the part I care about: how sessions, agents and projects fit together.
+
+## Rex
+
+Then Superlogical released Rex. Superlogical is Mitchell Hashimoto&apos;s new company; he created Ghostty, and before that co-founded HashiCorp and built Terraform and Vagrant. Rex is a terminal and a multiplexer in one app: sessions live on a Rex server instead of in the window, so I can close it and pick up exactly where I left off, from another machine.
+
+I&apos;ve been in love with it. It&apos;s the first setup that works the same across every machine I use, Macs, Windows and Linux, which is the problem every earlier stage only half solved.
+
+## What didn&apos;t change
+
+Context discipline. One session per project became one workspace of agents per project.
+
+And the job itself. The tools got much better at executing; deciding what to build, and reviewing what comes back, is still mine. If anything that part matters more now, because the distance between a vague request and a large diff got very short.
+
+## The current stack
+
+- **Rex**: terminal and multiplexer, on every machine
+- **Claude Code** and **OpenCode**: agents that work in the repo
+- **Neovim**: still where I read the code
+- **ghostmux**: my own experiment, built on ghostvt
+- **ChatGPT**: thinking out loud, away from the code
