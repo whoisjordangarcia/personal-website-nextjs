@@ -99,4 +99,9 @@ describe("OpencodeConsole", () => {
       timeout: 3000,
     });
   });
+
+  it("has no links row in the status bar", () => {
+    render(<OpencodeConsole articles={articles} onCycle={vi.fn()} />);
+    expect(screen.queryByRole("navigation", { name: "Links" })).toBeNull();
+  });
 });

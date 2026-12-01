@@ -60,7 +60,10 @@ export default function AgentConsole({
             </div>
           </div>
         ))}
-        <div ref={endRef} className="scroll-mb-52" />
+        <div
+          ref={endRef}
+          className="scroll-mb-[calc(var(--bar-h,12rem)+1rem)]"
+        />
       </div>
 
       <AgentStatusBar

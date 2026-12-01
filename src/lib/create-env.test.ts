@@ -72,6 +72,19 @@ describe("createEnv", () => {
     ).toThrow(/NEXT_PUBLIC_/);
   });
 
+  it("is read-only at runtime, not just in types", () => {
+    const env = createEnv({
+      server,
+      client,
+      isServer: true,
+      runtimeEnv: { DATABASE_URL: "file:local.db", NEXT_PUBLIC_ID: undefined },
+    });
+    expect(() => {
+      (env as Record<string, unknown>).DATABASE_URL = "x";
+    }).toThrow(/read-only/);
+    expect(env.DATABASE_URL).toBe("file:local.db");
+  });
+
   it("applies schema defaults", () => {
     const env = createEnv({
       server: {

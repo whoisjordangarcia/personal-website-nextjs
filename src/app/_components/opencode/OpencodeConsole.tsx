@@ -8,6 +8,7 @@ import type { Reply } from "../agent/agent-commands";
 import { useAgentSession } from "../agent/useAgentSession";
 import OcLoader, { OcScanner } from "./OcLoader";
 import OcSidebar from "./OcSidebar";
+import { useBarHeight } from "../useBarHeight";
 import { GitSegments, Sep } from "../agent/StatusLine";
 import { OcMeta, OcTool, OcUser } from "./OpencodeTranscript";
 
@@ -33,6 +34,8 @@ export default function OpencodeConsole({
     useAgentSession({ articles, onCycle, onConfig, thinkMs: OC_THINK_MS });
   const [mode, setMode] = React.useState<Mode>("build");
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const barRef = React.useRef<HTMLDivElement>(null);
+  useBarHeight(barRef);
 
   React.useEffect(() => {
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
@@ -61,12 +64,18 @@ export default function OpencodeConsole({
             </div>
           </div>
         ))}
-        <div ref={endRef} className="scroll-mb-52" />
+        <div
+          ref={endRef}
+          className="scroll-mb-[calc(var(--bar-h,12rem)+1rem)]"
+        />
       </div>
 
       <OcSidebar model={model} turns={turns.length} git={git} />
 
-      <div className="fixed right-0 bottom-(--kb,0px) left-0 z-40 bg-(--ctp-base) px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-8 md:right-[34ch] lg:right-[42ch]">
+      <div
+        ref={barRef}
+        className="fixed right-0 bottom-(--kb,0px) left-0 z-40 bg-(--ctp-base) px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-8 md:right-[34ch] lg:right-[42ch]"
+      >
         <form
           className="mt-2 flex items-center gap-2 border border-(--ctp-surface1) px-3 py-1.5 focus-within:border-(--ctp-blue)"
           onSubmit={(e) => {

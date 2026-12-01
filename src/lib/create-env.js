@@ -75,6 +75,9 @@ export function createEnv({
         }
         return Reflect.get(target, prop);
       },
+      set(_target, prop) {
+        throw new Error(`❌ env is read-only (tried to set ${String(prop)})`);
+      },
     })
   );
 }

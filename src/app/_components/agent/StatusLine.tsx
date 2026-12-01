@@ -1,4 +1,3 @@
-import React from "react";
 import { REPO_URL, type GitInfo } from "@/lib/git-info";
 
 /** Padded divider: spacing lives here, so wrapped rows never touch. */
