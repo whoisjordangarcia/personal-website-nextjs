@@ -1,13 +1,13 @@
 export type ThemeId = "macchiato" | "mocha" | "frappe" | "latte";
 
 export const THEMES: { id: ThemeId; label: string; note: string }[] = [
-  { id: "macchiato", label: "Catppuccin Macchiato", note: "default" },
-  { id: "mocha", label: "Catppuccin Mocha", note: "darkest" },
+  { id: "mocha", label: "Catppuccin Mocha", note: "default" },
+  { id: "macchiato", label: "Catppuccin Macchiato", note: "original" },
   { id: "frappe", label: "Catppuccin Frappé", note: "muted" },
   { id: "latte", label: "Catppuccin Latte", note: "light" },
 ];
 
-export const DEFAULT_THEME: ThemeId = "macchiato";
+export const DEFAULT_THEME: ThemeId = "mocha";
 export const THEME_STORAGE_KEY = "site-theme";
 
 export function isTheme(v: unknown): v is ThemeId {

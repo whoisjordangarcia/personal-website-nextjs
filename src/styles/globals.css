@@ -13,8 +13,7 @@
 }
 
 /* Catppuccin flavors as CSS variables; <html data-theme> picks one.
-   Macchiato is the default (and what the site used before theming). */
-:root,
+   Mocha is the default (:root). */
 [data-theme="macchiato"] {
   --ctp-rosewater: #f4dbd6;
   --ctp-flamingo: #f0c6c6;
@@ -45,6 +44,7 @@
   color-scheme: dark;
 }
 
+:root,
 [data-theme="mocha"] {
   --ctp-rosewater: #f5e0dc;
   --ctp-flamingo: #f2cdcd;
@@ -284,10 +284,10 @@
 
 /* Site font, switchable from /config -> Font (<html data-font>). */
 :root {
-  --site-font: IoskeleyMono, ui-monospace, monospace;
-}
-[data-font="geist"] {
   --site-font: var(--font-geist-mono), ui-monospace, monospace;
+}
+[data-font="ioskeley"] {
+  --site-font: IoskeleyMono, ui-monospace, monospace;
 }
 [data-font="jetbrains"] {
   --site-font: var(--font-jetbrains-mono), ui-monospace, monospace;

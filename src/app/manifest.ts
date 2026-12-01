@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Jordan Garcia — Senior Software Engineer specializing in TypeScript and Python.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f1117",
-    theme_color: "#0f1117",
+    background_color: "#1e1e2e",
+    theme_color: "#1e1e2e",
     icons: [
       {
         src: "/icon.svg",

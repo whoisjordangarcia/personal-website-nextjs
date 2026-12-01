@@ -16,7 +16,7 @@ describe("ConfigMenu", () => {
     render(<ConfigMenu onClose={vi.fn()} />);
     expect(screen.getByRole("dialog", { name: "Config" })).toHaveFocus();
     expect(screen.getByRole("option", { selected: true })).toHaveTextContent(
-      "Catppuccin Macchiato",
+      "Catppuccin Mocha",
     );
   });
 
@@ -26,11 +26,11 @@ describe("ConfigMenu", () => {
     render(<ConfigMenu onClose={onClose} />);
 
     await user.keyboard("{ArrowDown}");
-    expect(document.documentElement.dataset.theme).toBe("mocha");
+    expect(document.documentElement.dataset.theme).toBe("macchiato");
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
 
     await user.keyboard("{Enter}");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("mocha");
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("macchiato");
     expect(onClose).toHaveBeenCalledOnce();
   });
 
@@ -54,7 +54,7 @@ describe("ConfigMenu", () => {
 });
 
 describe("ConfigMenu font tab", () => {
-  it("switches to Font with the arrow keys and saves Geist Mono", async () => {
+  it("switches to Font with the arrow keys and saves Ioskeley Mono", async () => {
     const user = userEvent.setup();
     render(<ConfigMenu onClose={vi.fn()} />);
 
@@ -63,10 +63,10 @@ describe("ConfigMenu font tab", () => {
       "Font",
     );
     await user.keyboard("{ArrowDown}");
-    expect(document.documentElement.dataset.font).toBe("geist");
+    expect(document.documentElement.dataset.font).toBe("ioskeley");
 
     await user.keyboard("{Enter}");
-    expect(window.localStorage.getItem(FONT_STORAGE_KEY)).toBe("geist");
+    expect(window.localStorage.getItem(FONT_STORAGE_KEY)).toBe("ioskeley");
   });
 
   it("opens straight on the font tab and reverts both on Escape", async () => {
@@ -74,7 +74,7 @@ describe("ConfigMenu font tab", () => {
     render(<ConfigMenu initialTab="font" onClose={vi.fn()} />);
 
     await user.keyboard("{ArrowDown}{Escape}");
-    expect(document.documentElement.dataset.font).toBe("ioskeley");
+    expect(document.documentElement.dataset.font).toBe("geist");
     expect(window.localStorage.getItem(FONT_STORAGE_KEY)).toBeNull();
   });
 

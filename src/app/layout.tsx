@@ -14,12 +14,12 @@ import { Analytics } from "./_components/Analytics";
 import { FONT_BOOT_SCRIPT } from "./_components/theme/font";
 import { THEME_BOOT_SCRIPT } from "./_components/theme/theme";
 
-// Optional fonts for the /config Font tab. preload: false means none of
-// these download until a visitor actually picks one.
+// Geist Mono is the default site font, so it's preloaded. The others are
+// /config Font tab options: preload: false means they only download when a
+// visitor picks one.
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-  preload: false,
 });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -52,7 +52,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#24273a",
+  themeColor: "#1e1e2e",
 };
 
 export const metadata: Metadata = {
