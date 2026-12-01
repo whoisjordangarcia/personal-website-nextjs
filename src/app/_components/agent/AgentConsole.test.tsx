@@ -99,4 +99,9 @@ describe("AgentConsole", () => {
     await user.type(input, "clear{Enter}");
     expect(screen.queryByText(/Aussie in Palm Beach/)).not.toBeInTheDocument();
   });
+
+  it("has no links row in the status bar", () => {
+    render(<AgentConsole articles={articles} onCycle={vi.fn()} />);
+    expect(screen.queryByRole("navigation", { name: "Links" })).toBeNull();
+  });
 });

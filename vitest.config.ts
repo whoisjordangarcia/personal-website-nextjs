@@ -2,9 +2,9 @@ import { defineConfig } from "vitest/config";
 import { resolve } from "path";
 
 export default defineConfig({
-  // Tests only need JSX compiled; Vite's built-in transform does that, so
-  // @vitejs/plugin-react (fast refresh, Babel) isn't needed here.
-  esbuild: { jsx: "automatic" },
+  // Tests only need JSX compiled; Vite 8's built-in oxc transform does that,
+  // so @vitejs/plugin-react (fast refresh, Babel) isn't needed here.
+  oxc: { jsx: { runtime: "automatic" } },
   test: {
     environment: "happy-dom",
     globals: true,
@@ -24,7 +24,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "./src"),
+      "@": resolve(import.meta.dirname, "./src"),
+      // Next.js resolves "server-only" itself (no npm package installed);
+      // give tests an empty module so server files can be imported here.
+      "server-only": resolve(import.meta.dirname, "./src/test/server-only.ts"),
     },
   },
 });

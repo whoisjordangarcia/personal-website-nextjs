@@ -6,8 +6,8 @@ import { GitSegments } from "../agent/StatusLine";
 /**
  * Right-hand session sidebar, after opencode's routes/session/sidebar.tsx:
  * bold session title, then Context / MCP / Todo sections, cwd in the footer.
- * Only shown on wide screens (lg+), like opencode hides it on narrow
- * terminals.
+ * Only shown on md+ screens (34ch wide, 42ch from lg), like opencode hides
+ * it on narrow terminals.
  */
 export default function OcSidebar({
   model,

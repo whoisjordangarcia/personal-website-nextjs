@@ -17,7 +17,7 @@ export default async function Home({
     .map(({ title, slug, date }) => ({ title, slug, date }));
 
   return (
-    <main className="px-8 py-8 pb-48 lg:w-3/5">
+    <main className="px-8 py-8 pb-[calc(var(--bar-h,12rem)+1.5rem)] lg:w-3/5">
       <h1 className="sr-only">Jordan Garcia — Senior Software Engineer</h1>
       <HomeVariant
         initial={ui === "opencode" ? "opencode" : "agent"}
