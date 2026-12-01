@@ -163,7 +163,7 @@ export default function AgentTerminal({
       <Step delay={1900} className="mt-6">
         <p className="text-(--ctp-overlay0)">
           <span className="agent-spark text-(--ctp-peach)">✻</span> Brewed for
-          1.9s · Neovim, Next.js, Tailwind, Vercel, Catppuccin, Ioskeley Mono
+          1.9s · Neovim, Next.js, Tailwind, Vercel, Catppuccin, Geist Mono
         </p>
       </Step>
     </div>

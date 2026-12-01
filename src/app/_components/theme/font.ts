@@ -2,15 +2,15 @@ export type FontId =
   "ioskeley" | "geist" | "jetbrains" | "fira" | "plex" | "system";
 
 export const FONTS: { id: FontId; label: string; note: string }[] = [
-  { id: "ioskeley", label: "Ioskeley Mono", note: "default" },
-  { id: "geist", label: "Geist Mono", note: "Vercel" },
+  { id: "geist", label: "Geist Mono", note: "default" },
+  { id: "ioskeley", label: "Ioskeley Mono", note: "original" },
   { id: "jetbrains", label: "JetBrains Mono", note: "tall x-height" },
   { id: "fira", label: "Fira Code", note: "ligatures" },
   { id: "plex", label: "IBM Plex Mono", note: "classic" },
   { id: "system", label: "System mono", note: "no download" },
 ];
 
-export const DEFAULT_FONT: FontId = "ioskeley";
+export const DEFAULT_FONT: FontId = "geist";
 export const FONT_STORAGE_KEY = "site-font";
 
 export function isFont(v: unknown): v is FontId {
