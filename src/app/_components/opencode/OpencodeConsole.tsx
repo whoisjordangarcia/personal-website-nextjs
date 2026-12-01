@@ -8,7 +8,7 @@ import type { Reply } from "../agent/agent-commands";
 import { useAgentSession } from "../agent/useAgentSession";
 import OcLoader, { OcScanner } from "./OcLoader";
 import OcSidebar from "./OcSidebar";
-import { GitSegments, LinksRow, Sep } from "../agent/StatusLine";
+import { GitSegments, Sep } from "../agent/StatusLine";
 import { OcMeta, OcTool, OcUser } from "./OpencodeTranscript";
 
 type Mode = "build" | "plan";
@@ -136,9 +136,6 @@ export default function OpencodeConsole({
               &nbsp;switch skin
             </button>
           </div>
-        </div>
-        <div className="mt-1 md:hidden">
-          <LinksRow />
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import type { GitInfo } from "@/lib/git-info";
-import { GitSegments, LinksRow, Sep } from "./StatusLine";
+import { GitSegments, Sep } from "./StatusLine";
 
 /** Fixed bottom chrome for the agent skin: input box, status line, mode hint. */
 export default function AgentStatusBar({
@@ -81,9 +81,6 @@ export default function AgentStatusBar({
         <GitSegments git={git} />
         <Sep />
         <span>Palm Beach{time ? ` ${time}` : ""}</span>
-      </div>
-      <div className="mt-1">
-        <LinksRow />
       </div>
       <div className="mt-0.5 flex flex-wrap items-center gap-x-4">
         <button
