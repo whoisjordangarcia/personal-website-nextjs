@@ -4,6 +4,11 @@
  * off the client, and treat empty strings as unset.
  *
  * Plain JS (with JSDoc types) because next.config.js imports src/env.js.
+ *
+ * Intentionally not ported (unused here): onValidationError,
+ * onInvalidAccess, extends, shared, experimental__runtimeEnv and
+ * createFinalSchema. On the client, only keys from the `server` schema
+ * throw; any other unknown key reads as undefined.
  */
 import { z } from "zod";
 
@@ -13,11 +18,11 @@ import { z } from "zod";
  * @param {{
  *   server: S;
  *   client: C;
- *   runtimeEnv: Record<string, string | undefined>;
+ *   runtimeEnv: Record<keyof S | keyof C, string | undefined>;
  *   skipValidation?: boolean;
  *   isServer?: boolean;
  * }} opts
- * @returns {z.infer<z.ZodObject<S>> & z.infer<z.ZodObject<C>>}
+ * @returns {Readonly<z.infer<z.ZodObject<S>> & z.infer<z.ZodObject<C>>>}
  */
 export function createEnv({
   server,
@@ -47,8 +52,9 @@ export function createEnv({
       : z.object(client);
     const parsed = schema.safeParse(values);
     if (!parsed.success) {
+      // eslint-disable-next-line no-console -- the startup failure must be visible
       console.error(
-        "❌ Invalid environment variables:\n" + z.prettifyError(parsed.error),
+        `❌ Invalid environment variables:\n${z.prettifyError(parsed.error)}`,
       );
       throw new Error("Invalid environment variables");
     }
@@ -61,7 +67,7 @@ export function createEnv({
         if (
           !isServer &&
           typeof prop === "string" &&
-          Object.prototype.hasOwnProperty.call(server, prop)
+          Object.hasOwn(server, prop)
         ) {
           throw new Error(
             `❌ Attempted to access server-side env var ${prop} on the client`,

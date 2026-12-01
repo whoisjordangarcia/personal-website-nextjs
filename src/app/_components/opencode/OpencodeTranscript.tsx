@@ -1,5 +1,5 @@
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import { profileLinks } from "../home/profile";
 import type { AgentArticle } from "../agent/AgentTerminal";
 import { MODEL_START } from "../agent/agent-commands";

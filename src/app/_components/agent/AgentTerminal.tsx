@@ -1,5 +1,5 @@
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import { profileLinks } from "../home/profile";
 
 export type AgentArticle = { title: string; slug: string; date: string };

@@ -24,7 +24,7 @@ describe("createEnv", () => {
         server,
         client,
         isServer: true,
-        runtimeEnv: { DATABASE_URL: "not a url" },
+        runtimeEnv: { DATABASE_URL: "not a url", NEXT_PUBLIC_ID: undefined },
       }),
     ).toThrow("Invalid environment variables");
     spy.mockRestore();
@@ -46,7 +46,7 @@ describe("createEnv", () => {
       client,
       isServer: true,
       skipValidation: true,
-      runtimeEnv: { DATABASE_URL: "nope" },
+      runtimeEnv: { DATABASE_URL: "nope", NEXT_PUBLIC_ID: undefined },
     });
     expect(env.DATABASE_URL).toBe("nope");
   });
@@ -56,7 +56,7 @@ describe("createEnv", () => {
       server,
       client,
       isServer: false,
-      runtimeEnv: { NEXT_PUBLIC_ID: "x" },
+      runtimeEnv: { DATABASE_URL: undefined, NEXT_PUBLIC_ID: "x" },
     });
     expect(env.NEXT_PUBLIC_ID).toBe("x");
     expect(() => env.DATABASE_URL).toThrow(/server-side env var/);
@@ -67,8 +67,54 @@ describe("createEnv", () => {
       createEnv({
         server,
         client: { SECRET: z.string() },
-        runtimeEnv: {},
+        runtimeEnv: { DATABASE_URL: undefined, SECRET: undefined },
       }),
     ).toThrow(/NEXT_PUBLIC_/);
+  });
+
+  it("applies schema defaults", () => {
+    const env = createEnv({
+      server: {
+        NODE_ENV: z.enum(["development", "production"]).default("development"),
+      },
+      client: {},
+      isServer: true,
+      runtimeEnv: { NODE_ENV: undefined },
+    });
+    expect(env.NODE_ENV).toBe("development");
+  });
+
+  it("still blocks server vars on the client when validation is skipped", () => {
+    const env = createEnv({
+      server,
+      client,
+      isServer: false,
+      skipValidation: true,
+      runtimeEnv: { DATABASE_URL: undefined, NEXT_PUBLIC_ID: "x" },
+    });
+    expect(env.NEXT_PUBLIC_ID).toBe("x");
+    expect(() => env.DATABASE_URL).toThrow(/server-side env var/);
+  });
+
+  it("doesn't throw for symbol or framework probe keys on the client", () => {
+    const env = createEnv({
+      server,
+      client,
+      isServer: false,
+      runtimeEnv: { DATABASE_URL: undefined, NEXT_PUBLIC_ID: "x" },
+    });
+    expect(() => String(env)).not.toThrow();
+    expect((env as Record<string, unknown>).__esModule).toBeUndefined();
+  });
+
+  it("types runtimeEnv strictly: every schema key must be listed", () => {
+    createEnv({
+      server,
+      client,
+      isServer: true,
+      skipValidation: true,
+      // @ts-expect-error NEXT_PUBLIC_ID is missing from runtimeEnv
+      runtimeEnv: { DATABASE_URL: "x" },
+    });
   });
 });
