@@ -12,27 +12,31 @@ import type { GitInfo } from "@/lib/git-info";
 export type Variant = "agent" | "opencode";
 /** Shift+Tab order. */
 export const VARIANTS: Variant[] = ["agent", "opencode"];
-const STORAGE_KEY = "home-ui";
+/** Old key from when the skin choice was persisted; cleared on load. */
+const LEGACY_STORAGE_KEY = "home-ui";
+/** The agent skin is always where a visit starts. */
+const DEFAULT_VARIANT: Variant = "agent";
+/** Skin chosen this visit (not persisted, so every visit starts on agent). */
+let sessionVariant: Variant | null = null;
 
 export function isVariant(v: unknown): v is Variant {
   return VARIANTS.includes(v as Variant);
 }
 
-// Tiny external store: ?ui= wins over localStorage. The server snapshot
-// comes from the page's searchParams, so ?ui=agent is in the HTML itself.
+// Tiny external store: this visit's choice, else ?ui=, else the agent skin.
+// The server snapshot comes from searchParams, so ?ui= is in the HTML.
 const listeners = new Set<() => void>();
 function subscribe(cb: () => void) {
   listeners.add(cb);
   return () => listeners.delete(cb);
 }
 function getSnapshot(): Variant {
+  if (sessionVariant) return sessionVariant;
   const fromUrl = new URLSearchParams(window.location.search).get("ui");
-  if (isVariant(fromUrl)) return fromUrl;
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  return isVariant(stored) ? stored : "agent";
+  return isVariant(fromUrl) ? fromUrl : DEFAULT_VARIANT;
 }
 function setVariant(next: Variant) {
-  window.localStorage.setItem(STORAGE_KEY, next);
+  sessionVariant = next;
   const url = new URL(window.location.href);
   if (url.searchParams.has("ui")) {
     url.searchParams.delete("ui");
@@ -73,6 +77,13 @@ export default function HomeVariant({
   }, []);
 
   useKeyboardInset();
+  React.useEffect(() => {
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
   // Safari's toolbar tint follows <meta name="theme-color">; match the
   // palette restored by the boot script.
   React.useEffect(() => syncThemeColor(), []);
