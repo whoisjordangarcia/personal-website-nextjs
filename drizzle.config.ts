@@ -6,7 +6,7 @@ export default {
   schema: "./src/server/db/schema.ts",
   dialect: "sqlite",
   dbCredentials: {
-    url: env.DATABASE_URL,
+    url: env.DATABASE_URL ?? "file:local.db",
   },
   tablesFilter: ["personal-website-nextjs_*"],
 } satisfies Config;

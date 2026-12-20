@@ -40,8 +40,15 @@ yarn-error.log*
 .env
 .env*.local
 
-# vercel
+# vercel (old host)
 .vercel
+
+# cloudflare / vinext build output, local Worker state and local secrets
+.cloudflare/
+/.vinext/
+/dist/
+.dev.vars*
+!.dev.vars.example
 
 # typescript
 *.tsbuildinfo

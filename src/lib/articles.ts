@@ -1,5 +1,3 @@
-import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { parseFrontmatter } from "./frontmatter";
 
 export type ArticleMeta = {
@@ -15,45 +13,42 @@ export type Article = {
   content: string;
 };
 
-const DEFAULT_DIR = join(process.cwd(), "src/content/articles");
+/** Raw MDX sources keyed by path; the file name (minus .mdx) is the slug. */
+type Sources = Record<string, string>;
+
+// Bundled at build time: a Worker has no filesystem to read them from.
+const ARTICLES: Sources = import.meta.glob<string>(
+  "../content/articles/*.mdx",
+  { query: "?raw", import: "default", eager: true },
+);
+
+function metaFrom(data: Record<string, unknown>): ArticleMeta {
+  return {
+    title: data.title as string,
+    slug: data.slug as string,
+    date: data.date as string,
+    description: data.description as string,
+    readingTime: data.readingTime as number,
+  };
+}
 
 export async function getAllArticles(
-  dir = DEFAULT_DIR,
+  sources: Sources = ARTICLES,
 ): Promise<ArticleMeta[]> {
-  const files = await readdir(dir);
-  const mdxFiles = files.filter((f) => f.endsWith(".mdx"));
-
-  const articles = await Promise.all(
-    mdxFiles.map(async (filename) => {
-      const raw = await readFile(join(dir, filename), "utf-8");
-      const { data } = parseFrontmatter(raw);
-      return {
-        title: data.title as string,
-        slug: data.slug as string,
-        date: data.date as string,
-        description: data.description as string,
-        readingTime: data.readingTime as number,
-      };
-    }),
+  const articles = Object.values(sources).map((raw) =>
+    metaFrom(parseFrontmatter(raw).data),
   );
-
-  return articles.sort((a, b) => b.date.localeCompare(a.date));
+  return Promise.resolve(articles.sort((a, b) => b.date.localeCompare(a.date)));
 }
 
 export async function getArticle(
   slug: string,
-  dir = DEFAULT_DIR,
+  sources: Sources = ARTICLES,
 ): Promise<Article> {
-  const raw = await readFile(join(dir, `${slug}.mdx`), "utf-8");
-  const { data, content } = parseFrontmatter(raw);
-  return {
-    meta: {
-      title: data.title as string,
-      slug: data.slug as string,
-      date: data.date as string,
-      description: data.description as string,
-      readingTime: data.readingTime as number,
-    },
-    content,
-  };
+  const entry = Object.entries(sources).find(([path]) =>
+    path.endsWith(`/${slug}.mdx`),
+  );
+  if (!entry) throw new Error(`Article not found: ${slug}`);
+  const { data, content } = parseFrontmatter(entry[1]);
+  return Promise.resolve({ meta: metaFrom(data), content });
 }

@@ -7,14 +7,17 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
-    DATABASE_URL: z.string().url(),
+    // libsql/Turso URL for the tRPC post router. Optional: only /api/trpc
+    // needs it, and src/server/db throws when it is missing. On Workers it
+    // must be libsql:// or https:// (no file: URLs).
+    DATABASE_URL: z.string().url().optional(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
-    // Set by Vercel on every deployment; shown in the homepage status line.
-    VERCEL_GIT_COMMIT_REF: z.string().optional(),
-    VERCEL_GIT_COMMIT_SHA: z.string().optional(),
-    VERCEL_GIT_PULL_REQUEST_ID: z.string().optional(),
+    // Set by the deploy job (cloudflare.config.ts); shown in the homepage status line.
+    GIT_COMMIT_REF: z.string().optional(),
+    GIT_COMMIT_SHA: z.string().optional(),
+    GIT_PULL_REQUEST_ID: z.string().optional(),
   },
 
   /**
@@ -34,9 +37,9 @@ export const env = createEnv({
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
     NODE_ENV: process.env.NODE_ENV,
-    VERCEL_GIT_COMMIT_REF: process.env.VERCEL_GIT_COMMIT_REF,
-    VERCEL_GIT_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA,
-    VERCEL_GIT_PULL_REQUEST_ID: process.env.VERCEL_GIT_PULL_REQUEST_ID,
+    GIT_COMMIT_REF: process.env.GIT_COMMIT_REF,
+    GIT_COMMIT_SHA: process.env.GIT_COMMIT_SHA,
+    GIT_PULL_REQUEST_ID: process.env.GIT_PULL_REQUEST_ID,
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
     NEXT_PUBLIC_UMAMI_SCRIPT_URL: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL,
   },
