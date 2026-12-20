@@ -1,0 +1,26 @@
+# Supply-chain hardening.
+#
+# Port of pnpm's `minimumReleaseAge` dependency-cooldown defense
+# (https://pnpm.io/supply-chain-security) to Bun. Bun's equivalent lives here
+# in bunfig.toml and is opt-in, so we enable it explicitly.
+#
+# Why: when a package is compromised and a malicious version is published, the
+# npm registry and scanners (Socket, Snyk, Aikido, ...) usually detect and pull
+# it within hours. Recent worms were removed in ~2.5h (Sept 2025 chalk/debug)
+# and ~12h (Shai-Hulud, Nov 2025). Refusing to install versions newer than the
+# cooldown window means our installs only ever see releases the community has
+# already had time to vet. "Slightly older" is safer than "newest".
+#
+# Caveat: a cooldown reduces *unvetted-new-release* risk, NOT known CVEs already
+# in the tree. For an urgent, verified security patch, add the specific package
+# to `minimumReleaseAgeExcludes` below to install it immediately.
+
+[install]
+# 3 days, in seconds. Longer than pnpm v11's 1-day default: the worst recent
+# compromises stayed live for up to ~12h, and a few days also gives scanners
+# and maintainers time to yank a bad release. Check with `bun outdated`;
+# anything newer than this is simply not picked until it has aged.
+minimumReleaseAge = 259200
+# Packages exempt from the cooldown (e.g. a vetted emergency security patch).
+# oxlint-config-sahgood is the repo owner's own shared lint config.
+minimumReleaseAgeExcludes = ["oxlint-config-sahgood"]
