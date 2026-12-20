@@ -17,7 +17,7 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
   - `c` — New window
   - `d` — Detach
 - **Catppuccin Theme** — Consistent color palette using the Catppuccin Macchiato theme
-- **Analytics** — Umami analytics integration for privacy-friendly tracking
+- **Analytics** — Tally analytics (self-hosted, Umami-compatible) for privacy-friendly tracking
 - **Dotfiles Endpoint** — Serves boot script from GitHub dotfiles repository
 
 ## Tech Stack
@@ -65,8 +65,8 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 
    | Variable                       | Description                  |
    | ------------------------------ | ---------------------------- |
-   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID   |
-   | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script |
+   | `NEXT_PUBLIC_TALLY_WEBSITE_ID` | Tally website ID             |
+   | `NEXT_PUBLIC_TALLY_SCRIPT_URL` | URL to the Tally tracker     |
 
 4. **Start development server**
 
