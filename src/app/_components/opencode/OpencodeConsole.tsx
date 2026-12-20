@@ -6,7 +6,7 @@ import type { AgentArticle } from "../agent/AgentTerminal";
 import type { GitInfo } from "@/lib/git-info";
 import type { Reply } from "../agent/agent-commands";
 import { useAgentSession } from "../agent/useAgentSession";
-import OcLoader, { OcScanner } from "./OcLoader";
+import OcLoader from "./OcLoader";
 import OcSidebar from "./OcSidebar";
 import { useBarHeight } from "../useBarHeight";
 import { GitSegments, Sep } from "../agent/StatusLine";
@@ -36,6 +36,7 @@ export default function OpencodeConsole({
   const inputRef = React.useRef<HTMLInputElement>(null);
   const barRef = React.useRef<HTMLDivElement>(null);
   useBarHeight(barRef);
+  const pending = turns.find((t) => t.replies === null);
 
   React.useEffect(() => {
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
@@ -50,19 +51,15 @@ export default function OpencodeConsole({
         {turns.map((t) => (
           <div key={t.id} className="agent-step mt-6">
             <OcUser>{t.input}</OcUser>
-            <div className="mt-3 space-y-2">
-              {t.replies === null ? (
-                <OcLoader verb={t.verb} />
-              ) : (
-                <>
-                  {t.replies.map((r, i) => (
-                    // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
-                    <OcReply key={i} reply={r} />
-                  ))}
-                  <OcMeta model={model} ms="0.4s" />
-                </>
-              )}
-            </div>
+            {t.replies !== null && (
+              <div className="mt-3 space-y-2">
+                {t.replies.map((r, i) => (
+                  // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
+                  <OcReply key={i} reply={r} />
+                ))}
+                <OcMeta model={model} ms="0.4s" />
+              </div>
+            )}
           </div>
         ))}
         <div
@@ -115,10 +112,7 @@ export default function OpencodeConsole({
               {mode}
             </button>
             {busy ? (
-              <span className="flex items-center gap-2">
-                <OcScanner />
-                <span>esc interrupt</span>
-              </span>
+              <OcLoader verb={pending?.verb} />
             ) : (
               <span className="flex flex-wrap items-center gap-y-1">
                 <span className="text-(--ctp-text)">{model}</span>
