@@ -10,7 +10,7 @@ import { initTRPC } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
 
-import { db } from "@/server/db";
+import { getDb } from "@/server/db";
 
 /**
  * 1. CONTEXT
@@ -26,7 +26,9 @@ import { db } from "@/server/db";
  */
 export const createTRPCContext = (opts: { headers: Headers }) => {
   return {
-    db,
+    get db() {
+      return getDb();
+    },
     ...opts,
   };
 };
@@ -40,6 +42,9 @@ export const createTRPCContext = (opts: { headers: Headers }) => {
  */
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
+  // Stack traces only in `vite dev`. tRPC's own default treats a missing
+  // NODE_ENV as development, which would leak stacks from a Worker.
+  isDev: process.env.NODE_ENV === "development",
   errorFormatter({ shape, error }) {
     return {
       ...shape,
