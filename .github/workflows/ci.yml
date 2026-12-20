@@ -1,29 +1,130 @@
 name: CI
 
+# Only what must never break: types, unit tests, a production build and the
+# Worker size limit. Formatting, lint and knip run locally
+# (.githooks/pre-commit on every commit, `bun run prepr` before a PR).
+# Pushes to main then deploy to Cloudflare Workers.
+
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  ci:
+  check:
+    name: Check
     runs-on: ubuntu-latest
-
-    env:
-      SKIP_ENV_VALIDATION: "1"
-      DATABASE_URL: "file:ci.db"
-
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      # vite and cf load cloudflare.config.ts with Node's type stripping.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Cache Bun install cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --no-progress --frozen-lockfile
 
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Test
-        run: bunx vitest run
+      - name: Unit tests
+        run: bun run test:unit
+
+      - name: Build
+        run: bun run build
+
+      - name: Worker size
+        run: bash scripts/worker-size.sh
+
+  deploy:
+    name: Deploy
+    needs: [check]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      # Plain vars read by cloudflare.config.ts at build/deploy time.
+      GIT_COMMIT_REF: ${{ github.ref_name }}
+      GIT_COMMIT_SHA: ${{ github.sha }}
+    steps:
+      - name: Require the Cloudflare API token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error title=Deploy blocked::CLOUDFLARE_API_TOKEN repo secret is not set."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Cache Bun install cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --no-progress --frozen-lockfile
+
+      # Preflight, build and deploy (no D1: nothing to migrate).
+      - name: Deploy
+        run: bun run deploy
+
+  notify:
+    name: Discord Notify
+    if: ${{ always() && github.event_name == 'push' }}
+    needs: [check, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - uses: whoisjordangarcia/ci-notify@v1
+        with:
+          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          needs: ${{ toJSON(needs) }}
+          billing-token: ${{ secrets.BILLING_TOKEN }}
