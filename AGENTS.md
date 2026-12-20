@@ -5,52 +5,49 @@ There is deliberately no `CLAUDE.md` (it would hide this file).
 
 ## What it is
 
-jordangarcia.me: a terminal-themed personal site and blog. Next.js App Router run on Cloudflare Workers by
-**vinext** (marketing-site shape of the Sahgood setup). No API and no database: it is all static pages.
+jordangarcia.me: a terminal-themed personal site and blog. Next.js App Router hosted on **Vercel** (the
+owner's choice; it stays there). No API and no database: it is all static pages.
 
 ## Commands
 
 - Bun `1.5.0` (`packageManager`), never npm/yarn/pnpm (npm writes no `bun.lock`, so changes never land). Node from
-  `.nvmrc` (26, needs TypeScript stripping) for vite and `cf`; Vite refuses to run under Bun.
-- `bun run dev` (vite dev in workerd) · `bun run build` · `bun run preview` (the built Worker locally)
+  `.nvmrc` (26).
+- `bun run dev` (`next dev`) · `bun run build` (`next build`) · `bun run start` (serve the build locally)
 - `bun run typecheck` (TypeScript 7 `tsc --noEmit`) · `bun run lint` (oxlint `--deny-warnings`) ·
   `bun run format` / `format:check` (oxfmt) · `bun run knip`
 - `bun run test:unit` (vitest + happy-dom) · `bun run test:coverage` (counts every `src` file) · no e2e suite yet
-- `bun run prepr` · `bun run deploy` (owner only)
+- `bun run prepr`
 
 ## Before committing / before a PR
 
 - `bun install` sets `core.hooksPath=.githooks`; the pre-commit hook checks oxfmt + oxlint on **staged files only**,
   then runs the unit tests. Don't bypass it with `--no-verify`.
-- Run `bun run prepr` before opening a PR (precommit, knip, typecheck, build, Worker size).
-- CI runs only the `check` job (typecheck, unit, build, Worker size); a push to `main` then deploys.
+- Run `bun run prepr` before opening a PR (precommit, knip, typecheck, build).
+- CI runs only the `check` job (typecheck, unit, build). Vercel builds every PR as a preview and deploys `main`
+  from git; nothing in CI deploys.
 - Conventional commits (`feat:`, `fix:`, `chore:`, `content:`, ...). Lint passing does not mean formatting passes.
 
 ## Config and secrets
 
-- Server vars reach the Worker only when declared in `cloudflare.config.ts`; `src/env.js` validates them with zod
+- Server vars are set in the Vercel project; `src/env.js` validates them with zod
   at startup (in-house `src/lib/create-env.js`). Skip validation with `SKIP_ENV_VALIDATION=1`.
-- Plain vars (`GIT_COMMIT_*`) come from the deploy shell; secrets would be Worker secrets set with `cf`; `NEXT_PUBLIC_*` are inlined at build time.
-- Locally, `.dev.vars` (gitignored) is the **only** source of Worker secrets when it exists; otherwise `.env*`
-  and the shell.
-- Never commit secrets or `.env*`/`.dev.vars` files; `scripts/deploy-preflight.sh` refuses a dev `NODE_ENV`.
+- `VERCEL_GIT_*` (status line) are set by Vercel on every deployment; `NEXT_PUBLIC_*` are inlined at build time.
+- Locally, `.env*` and the shell. Never commit secrets or `.env*` files.
 
 ## Layout
 
 - `src/app/` routes; `src/app/_components/` UI (agent and opencode skins, theme/font menu); the homepage text lives
   in `src/app/_components/agent/` and `opencode/`, not in markdown.
-- `src/content/articles/*.mdx` articles, bundled with `import.meta.glob` (`src/lib/articles.ts`).
+- `src/content/articles/*.mdx` articles (`src/lib/articles.ts`: frontmatter from the file, body as a compiled module).
 - `src/lib/` helpers (security headers, env, git info, frontmatter).
 - Tests sit next to the code as `*.test.ts(x)`; shell scripts in `scripts/`.
 
 ## Traps
 
-- A Worker has no filesystem: never read files at request time; bundle content with `import.meta.glob`.
-- Articles are compiled to components at build time by the `@mdx-js/rollup` plugin in `vite.config.ts` (code
-  highlighting included). Never evaluate MDX at runtime: Workers forbid `new Function`. Frontmatter is the flat
-  `key: value` subset `src/lib/frontmatter.ts` parses.
-- The free plan caps the Worker at 3 MiB gzipped; `scripts/worker-size.sh` gates it (JS + WASM). Don't add `next/og`
-  image routes or other WASM-heavy deps; the OG image is the static `public/opengraph-image.png`.
+- Articles are compiled to components at build time by `@next/mdx` (`next.config.js`; code highlighting
+  included, plugins named as strings for Turbopack). Don't go back to evaluating MDX per request. Frontmatter is
+  the flat `key: value` subset `src/lib/frontmatter.ts` parses; `remark-frontmatter` keeps it out of the body.
+- The OG image is the static `public/opengraph-image.png`; don't add a `next/og` route to regenerate it.
 - Security headers live in `src/lib/security-headers.mjs` (wired in `next.config.js`). If a CSP `script-src` is
   ever added, allow `https://tally.sahgood.com` and the inline theme/font boot scripts.
 - JSX text apostrophes: use `&rsquo;`/`&apos;`. Colors: Catppuccin CSS variables (`text-(--ctp-*)`).
@@ -58,6 +55,5 @@ jordangarcia.me: a terminal-themed personal site and blog. Next.js App Router ru
 
 ## Owner-only actions
 
-Stop and ask before: deploys, DNS (moving jordangarcia.me to Cloudflare), Cloudflare/GitHub account or token
-changes, setting secrets (`cf` secrets, `CLOUDFLARE_API_TOKEN`, `DISCORD_WEBHOOK_URL`, `BILLING_TOKEN`),
-disconnecting Vercel, and merging to `main` (a push to `main` deploys).
+Stop and ask before: deploys, DNS, Vercel/GitHub account, project or token changes, setting secrets or Vercel env
+vars (`DISCORD_WEBHOOK_URL`, `BILLING_TOKEN`), moving off Vercel, and merging to `main` (Vercel deploys `main`).

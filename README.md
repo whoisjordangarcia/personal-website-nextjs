@@ -22,23 +22,23 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 
 ## Tech Stack
 
-| Category         | Technology                    |
-| ---------------- | ----------------------------- |
-| **Runtime**      | Bun                           |
-| **Framework**    | Next.js 16 (App Router)       |
-| **UI**           | React 19, TypeScript          |
-| **Styling**      | Tailwind CSS 4, Catppuccin    |
-| **Fonts**        | Ioskeley Mono, Geist Sans     |
-| **Validation**   | Zod                           |
-| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest   |
-| **Deployment**   | Cloudflare Workers via vinext |
+| Category         | Technology                  |
+| ---------------- | --------------------------- |
+| **Runtime**      | Bun                         |
+| **Framework**    | Next.js 16 (App Router)     |
+| **UI**           | React 19, TypeScript        |
+| **Styling**      | Tailwind CSS 4, Catppuccin  |
+| **Fonts**        | Ioskeley Mono, Geist Sans   |
+| **Validation**   | Zod                         |
+| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest |
+| **Deployment**   | Vercel                      |
 
 ## Getting Started
 
 ### Prerequisites
 
 - [Bun](https://bun.sh) 1.5 (pinned in `package.json`)
-- Node 26 (`.nvmrc`; vite and `cf` need its TypeScript stripping)
+- Node 26 (`.nvmrc`)
 
 ### Installation
 
@@ -61,8 +61,7 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
    cp .env.example .env.local
    ```
 
-   Edit `.env.local` and configure (Worker secrets can also go in a gitignored `.dev.vars`, which then becomes
-   the only source of local secrets):
+   Edit `.env.local` and configure:
 
    | Variable                       | Description                  |
    | ------------------------------ | ---------------------------- |
@@ -72,25 +71,25 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 4. **Start development server**
 
    ```bash
-   bun run dev            # vite dev in workerd; prints the local URL
+   bun run dev            # next dev at http://localhost:3000
    ```
 
 ### Production Build
 
 ```bash
-bun run build          # vite build: Worker + prerendered pages in .cloudflare/output
-bun run preview        # serve the built Worker locally
+bun run build          # next build
+bun run start          # serve the production build locally
 ```
 
-Deploys go through CI on every push to `main` (`bun run deploy`: preflight, build, `vinext-cloudflare deploy`).
+Vercel builds a preview for every PR and deploys `main` from git.
 
 ## Scripts
 
 | Script                 | Description                         |
 | ---------------------- | ----------------------------------- |
-| `bun run dev`          | Start development server (vite)     |
+| `bun run dev`          | Start development server (Next.js)  |
 | `bun run build`        | Create production build             |
-| `bun run preview`      | Serve the built Worker locally      |
+| `bun run start`        | Serve the production build locally  |
 | `bun run prepr`        | Every check, before opening a PR    |
 | `bun run knip`         | Find unused files, exports and deps |
 | `bun run test:unit`    | Run unit tests                      |
