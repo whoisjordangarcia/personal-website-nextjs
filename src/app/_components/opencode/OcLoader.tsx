@@ -35,6 +35,7 @@ export function OcScanner({ color = "var(--ctp-peach)" }: { color?: string }) {
     <span aria-hidden className="inline-flex tracking-[0.15em]">
       {scannerFrame(reduced ? 0 : frame).map((c, i) => (
         <span
+          // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
           key={i}
           style={{
             color: `color-mix(in srgb, ${color} ${Math.round(c.alpha * 100)}%, transparent)`,

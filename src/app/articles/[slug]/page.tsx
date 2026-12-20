@@ -6,23 +6,29 @@ import type { Metadata } from "next";
 import rehypePrettyCode from "rehype-pretty-code";
 
 const mdxComponents = {
-  h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2
-      className="mt-8 mb-4 text-xl font-bold text-(--ctp-yellow)"
-      {...props}
-    />
+  h2: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h2 className="mt-8 mb-4 text-xl font-bold text-(--ctp-yellow)" {...props}>
+      {children}
+    </h2>
   ),
-  h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className="mt-6 mb-3 text-lg font-semibold text-(--ctp-yellow)"
       {...props}
-    />
+    >
+      {children}
+    </h3>
   ),
-  a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+  a: ({
+    children,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
       className="text-(--ctp-rosewater) underline hover:brightness-110"
       {...props}
-    />
+    >
+      {children}
+    </a>
   ),
   code: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => {
     if (props.className?.includes("language-")) {
@@ -112,7 +118,7 @@ export default async function ArticlePage({ params }: Props) {
           options={{
             mdxOptions: {
               rehypePlugins: [
-                [rehypePrettyCode as any, { theme: "catppuccin-macchiato" }],
+                [rehypePrettyCode, { theme: "catppuccin-macchiato" }],
               ],
             },
           }}

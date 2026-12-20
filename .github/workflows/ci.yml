@@ -25,11 +25,5 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Lint
-        run: bun run lint
-
-      - name: Format check
-        run: bun run prettier:check
-
       - name: Test
         run: bunx vitest run

@@ -116,6 +116,7 @@ describe("createEnv", () => {
       isServer: false,
       runtimeEnv: { DATABASE_URL: undefined, NEXT_PUBLIC_ID: "x" },
     });
+    // oxlint-disable-next-line typescript/no-base-to-string -- stringifying is the probe under test
     expect(() => String(env)).not.toThrow();
     expect((env as Record<string, unknown>).__esModule).toBeUndefined();
   });

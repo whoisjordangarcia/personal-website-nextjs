@@ -118,12 +118,14 @@ export default function ConfigMenu({
   };
 
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- click-outside backdrop; keyboard dismissal is Escape in the dialog
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-(--ctp-crust)/60 p-4 sm:items-center"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) cancel();
       }}
     >
+      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- dialog owns the roving-key handler (arrows, Enter, Escape) */}
       <div
         ref={dialogRef}
         role="dialog"
@@ -154,6 +156,7 @@ export default function ConfigMenu({
         <p className="mt-1 text-(--ctp-overlay0)">{section.blurb}</p>
 
         <ul
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- listbox/option semantics for the picker
           role="listbox"
           aria-label={section.title}
           className="mt-3 space-y-0.5"
@@ -161,7 +164,12 @@ export default function ConfigMenu({
           {section.options.map((o, i) => {
             const active = i === index;
             return (
-              <li key={o.id} role="option" aria-selected={active}>
+              <li
+                key={o.id}
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- listbox/option semantics for the picker
+                role="option"
+                aria-selected={active}
+              >
                 <button
                   type="button"
                   onMouseEnter={() => {

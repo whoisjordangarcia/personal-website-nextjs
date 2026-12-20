@@ -80,6 +80,7 @@ describe("ConfigMenu font tab", () => {
 
   it("boots a saved font before paint", () => {
     window.localStorage.setItem(FONT_STORAGE_KEY, "jetbrains");
+    // oxlint-disable-next-line typescript/no-implied-eval -- runs the real boot script under test
     new Function(FONT_BOOT_SCRIPT)();
     expect(document.documentElement.dataset.font).toBe("jetbrains");
   });
@@ -88,11 +89,13 @@ describe("ConfigMenu font tab", () => {
 describe("THEME_BOOT_SCRIPT", () => {
   it("applies a saved theme and ignores junk", () => {
     window.localStorage.setItem(THEME_STORAGE_KEY, "latte");
+    // oxlint-disable-next-line typescript/no-implied-eval -- runs the real boot script under test
     new Function(THEME_BOOT_SCRIPT)();
     expect(document.documentElement.dataset.theme).toBe("latte");
 
     delete document.documentElement.dataset.theme;
     window.localStorage.setItem(THEME_STORAGE_KEY, "</script><b>");
+    // oxlint-disable-next-line typescript/no-implied-eval -- runs the real boot script under test
     new Function(THEME_BOOT_SCRIPT)();
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });

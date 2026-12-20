@@ -12,13 +12,12 @@ Thank you for your interest in contributing to this project!
 
 ## Code Quality
 
-Before submitting changes, ensure all checks pass:
+`bun install` points git at `.githooks/`, whose pre-commit hook runs oxfmt and
+oxlint on the staged files and then the unit tests. Before opening a pull
+request, run everything else in one go:
 
 ```bash
-bun run prettier:write    # Format code
-bun run lint:check        # Check for lint errors
-bun run typecheck         # Check TypeScript types
-bun run build             # Verify build succeeds
+bun run prepr
 ```
 
 ## Pull Request Guidelines
@@ -30,8 +29,7 @@ bun run build             # Verify build succeeds
 
 ## Code Style
 
-- Code is formatted with Prettier
-- ESLint enforces consistent patterns
+- Code is formatted with oxfmt and linted with oxlint (`oxlint-config-sahgood`)
 - TypeScript strict mode is enabled
 - Tailwind CSS is used for styling
 
