@@ -39,11 +39,11 @@ export default function CreditsFooter() {
       </a>
       , deployed with{" "}
       <a
-        href="https://workers.cloudflare.com"
+        href="https://vercel.com"
         target="_blank"
         className="term-link font-bold"
       >
-        Cloudflare Workers
+        Vercel
       </a>
       . Styled using{" "}
       <a

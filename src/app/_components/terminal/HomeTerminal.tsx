@@ -175,12 +175,12 @@ export default function HomeTerminal() {
             </a>
             , deployed with{" "}
             <a
-              href="https://workers.cloudflare.com"
+              href="https://vercel.com"
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold hover:underline"
             >
-              Cloudflare Workers
+              Vercel
             </a>
             . Styled using{" "}
             <a

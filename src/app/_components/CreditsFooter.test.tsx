@@ -42,12 +42,12 @@ describe("CreditsFooter", () => {
     expect(tailwindLink).toHaveAttribute("target", "_blank");
   });
 
-  it("renders Cloudflare Workers link with correct attributes", () => {
+  it("renders Vercel link with correct attributes", () => {
     render(<CreditsFooter />);
 
-    const hostLink = screen.getByText("Cloudflare Workers");
-    expect(hostLink).toHaveAttribute("href", "https://workers.cloudflare.com");
-    expect(hostLink).toHaveAttribute("target", "_blank");
+    const vercelLink = screen.getByText("Vercel");
+    expect(vercelLink).toHaveAttribute("href", "https://vercel.com");
+    expect(vercelLink).toHaveAttribute("target", "_blank");
   });
 
   it("renders Catppuccin link with correct attributes", () => {
