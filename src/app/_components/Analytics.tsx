@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { env } from "@/env";
 
@@ -16,18 +16,11 @@ declare global {
 
 /**
  * Track a custom event with Umami analytics
+ *
+ * @public kept for custom events even while nothing calls it
  */
 export function trackEvent(event: string, data?: Record<string, unknown>) {
   window.umami?.track(event, data);
-}
-
-/**
- * Hook for tracking custom events with Umami
- */
-export function useTrackEvent() {
-  return useCallback((event: string, data?: Record<string, unknown>) => {
-    trackEvent(event, data);
-  }, []);
 }
 
 /**
