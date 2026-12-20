@@ -7,18 +7,16 @@ Thank you for your interest in contributing to this project!
 1. Fork and clone the repository
 2. Install dependencies with `bun install`
 3. Copy `.env.example` to `.env.local` and configure variables
-4. Run `bun run db:push` to set up the database
-5. Start the dev server with `bun run dev`
+4. Start the dev server with `bun run dev`
 
 ## Code Quality
 
-Before submitting changes, ensure all checks pass:
+`bun install` points git at `.githooks/`, whose pre-commit hook runs oxfmt and
+oxlint on the staged files and then the unit tests. Before opening a pull
+request, run everything else in one go:
 
 ```bash
-bun run prettier:write    # Format code
-bun run lint:check        # Check for lint errors
-bun run typecheck         # Check TypeScript types
-bun run build             # Verify build succeeds
+bun run prepr
 ```
 
 ## Pull Request Guidelines
@@ -30,8 +28,7 @@ bun run build             # Verify build succeeds
 
 ## Code Style
 
-- Code is formatted with Prettier
-- ESLint enforces consistent patterns
+- Code is formatted with oxfmt and linted with oxlint (`oxlint-config-sahgood`)
 - TypeScript strict mode is enabled
 - Tailwind CSS is used for styling
 
@@ -39,5 +36,3 @@ bun run build             # Verify build succeeds
 
 - `src/app/` - Next.js pages and routes
 - `src/app/_components/` - React components
-- `src/server/` - Server-side code (tRPC, database)
-- `src/trpc/` - tRPC client utilities

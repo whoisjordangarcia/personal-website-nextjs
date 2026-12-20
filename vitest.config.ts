@@ -13,12 +13,17 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],
+      // Without an explicit include, files no test imports are absent from
+      // the report, which inflates the percentage to "coverage of what we
+      // already test" rather than coverage of the codebase.
+      include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "node_modules/",
         "src/test/setup.ts",
         "**/*.d.ts",
         "**/*.config.*",
         "**/env.js",
+        "**/*.test.{ts,tsx}",
       ],
     },
   },

@@ -22,25 +22,23 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 
 ## Tech Stack
 
-| Category         | Technology                         |
-| ---------------- | ---------------------------------- |
-| **Runtime**      | Bun                                |
-| **Framework**    | Next.js 16 (App Router)            |
-| **UI**           | React 19, TypeScript               |
-| **Styling**      | Tailwind CSS 4, Catppuccin         |
-| **Fonts**        | Ioskeley Mono, Geist Sans          |
-| **API**          | tRPC 11                            |
-| **State**        | TanStack React Query 5             |
-| **Database**     | SQLite via @libsql/client, Drizzle |
-| **Validation**   | Zod                                |
-| **Code Quality** | ESLint, Prettier, Vitest           |
-| **Deployment**   | Vercel                             |
+| Category         | Technology                  |
+| ---------------- | --------------------------- |
+| **Runtime**      | Bun                         |
+| **Framework**    | Next.js 16 (App Router)     |
+| **UI**           | React 19, TypeScript        |
+| **Styling**      | Tailwind CSS 4, Catppuccin  |
+| **Fonts**        | Ioskeley Mono, Geist Sans   |
+| **Validation**   | Zod                         |
+| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest |
+| **Deployment**   | Vercel                      |
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) (v1.0+)
+- [Bun](https://bun.sh) 1.5 (pinned in `package.json`)
+- Node 26 (`.nvmrc`)
 
 ### Installation
 
@@ -70,42 +68,35 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
    | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID   |
    | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script |
 
-4. **Set up the database**
+4. **Start development server**
 
    ```bash
-   bun run db:push        # Create/update schema
-   # or
-   bun run db:migrate     # Run generated migrations
-   ```
-
-5. **Start development server**
-
-   ```bash
-   bun run dev            # Opens http://localhost:3000
+   bun run dev            # next dev at http://localhost:3000
    ```
 
 ### Production Build
 
 ```bash
-bun run build
-bun start
+bun run build          # next build
+bun run start          # serve the production build locally
 ```
+
+Vercel builds a preview for every PR and deploys `main` from git.
 
 ## Scripts
 
-| Script                   | Description                          |
-| ------------------------ | ------------------------------------ |
-| `bun run dev`            | Start development server (Turbopack) |
-| `bun run build`          | Create production build              |
-| `bun start`              | Serve production build               |
-| `bun run lint`           | Run ESLint                           |
-| `bun run typecheck`      | Run TypeScript type checker          |
-| `bun run prettier:check` | Check code formatting                |
-| `bun run prettier:write` | Format code with Prettier            |
-| `bun run db:generate`    | Generate Drizzle migrations          |
-| `bun run db:migrate`     | Run database migrations              |
-| `bun run db:push`        | Push schema changes to database      |
-| `bun run db:studio`      | Open Drizzle Studio UI               |
+| Script                 | Description                         |
+| ---------------------- | ----------------------------------- |
+| `bun run dev`          | Start development server (Next.js)  |
+| `bun run build`        | Create production build             |
+| `bun run start`        | Serve the production build locally  |
+| `bun run prepr`        | Every check, before opening a PR    |
+| `bun run knip`         | Find unused files, exports and deps |
+| `bun run test:unit`    | Run unit tests                      |
+| `bun run lint`         | Run Oxlint                          |
+| `bun run typecheck`    | Run TypeScript type checker         |
+| `bun run format:check` | Check code formatting (Oxfmt)       |
+| `bun run format`       | Format code with Oxfmt              |
 
 ## Project Structure
 
@@ -116,21 +107,15 @@ personal-website-nextjs/
 │   │   ├── _components/        # React components
 │   │   │   ├── terminal/       # Terminal UI (HomeTerminal, TerminalLine)
 │   │   │   └── tmux/           # Tmux status bar component
-│   │   ├── api/trpc/           # tRPC API route handler
 │   │   ├── dotfiles/           # Dotfiles boot script endpoint
 │   │   ├── layout.tsx          # Root layout with fonts and providers
 │   │   └── page.tsx            # Homepage
-│   ├── server/                 # Server-side code
-│   │   ├── api/                # tRPC routers and configuration
-│   │   └── db/                 # Database connection and schema
-│   ├── trpc/                   # tRPC client utilities
 │   ├── styles/                 # Global CSS with Tailwind
 │   └── env.js                  # Environment variable validation
 ├── public/                     # Static assets
 │   └── fonts/                  # Ioskeley Mono font files
-├── drizzle/                    # Database migrations
 ├── docs/                       # Documentation assets
-└── [config files]              # ESLint, Prettier, TypeScript, etc.
+└── [config files]              # Oxlint, Oxfmt, TypeScript, etc.
 ```
 
 ## Acknowledgments

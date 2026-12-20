@@ -1,0 +1,38 @@
+#!/usr/bin/env sh
+# Fast local gate: oxfmt and oxlint on the STAGED files only, then the unit
+# tests. Installed by `bun install` (package.json "prepare" sets
+# core.hooksPath). Only what is being committed is checked, so another
+# session's unformatted uncommitted files never block a commit. The full-tree
+# gate is `bun run precommit` (run by `bun run prepr`). Skip once with
+# `git commit --no-verify`.
+if ! command -v bun >/dev/null 2>&1; then
+  echo "pre-commit: bun is not installed or not on PATH." >&2
+  echo "  Install it from https://bun.sh, or skip this check once with: git commit --no-verify" >&2
+  exit 1
+fi
+
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# Added/copied/modified/renamed files, NUL-separated so paths with spaces or
+# parentheses (app/(protected)/...) survive. Deleted files are excluded.
+staged() {
+  git diff --cached -z --name-only --diff-filter=ACMR -- "$@"
+}
+has_staged() {
+  ! git diff --cached --quiet --diff-filter=ACMR -- "$@"
+}
+
+# oxfmt: every staged file; unsupported types are skipped and the
+# ignorePatterns in oxfmt.config.ts (plus .gitignore) still apply.
+if has_staged; then
+  staged | xargs -0 bun --bun oxfmt --check --no-error-on-unmatched-pattern --
+fi
+
+# oxlint: staged JS/TS only; .oxlintrc.json ignorePatterns still apply.
+set -- '*.js' '*.jsx' '*.mjs' '*.cjs' '*.ts' '*.tsx' '*.mts' '*.cts'
+if has_staged "$@"; then
+  staged "$@" | xargs -0 bun x oxlint --deny-warnings --no-error-on-unmatched-pattern --
+fi
+
+exec bun run test:unit

@@ -1,28 +1,32 @@
-import { getArticle, getAllArticles } from "@/lib/articles";
-import { MDXRemote } from "next-mdx-remote-client/rsc";
+import { getAllArticles, getArticle, loadArticleContent } from "@/lib/articles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import rehypePrettyCode from "rehype-pretty-code";
 
 const mdxComponents = {
-  h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <h2
-      className="mt-8 mb-4 text-xl font-bold text-(--ctp-yellow)"
-      {...props}
-    />
+  h2: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h2 className="mt-8 mb-4 text-xl font-bold text-(--ctp-yellow)" {...props}>
+      {children}
+    </h2>
   ),
-  h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className="mt-6 mb-3 text-lg font-semibold text-(--ctp-yellow)"
       {...props}
-    />
+    >
+      {children}
+    </h3>
   ),
-  a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+  a: ({
+    children,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a
       className="text-(--ctp-rosewater) underline hover:brightness-110"
       {...props}
-    />
+    >
+      {children}
+    </a>
   ),
   code: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => {
     if (props.className?.includes("language-")) {
@@ -56,6 +60,9 @@ const mdxComponents = {
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Only the prerendered articles exist; any other slug is a 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const articles = await getAllArticles();
   return articles.map((a) => ({ slug: a.slug }));
@@ -78,15 +85,17 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
 
   let article;
+  let Content;
   try {
     article = await getArticle(slug);
+    Content = await loadArticleContent(slug);
   } catch {
     notFound();
   }
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  if (!article) notFound();
+  if (!article || !Content) notFound();
 
-  const { meta, content } = article;
+  const { meta } = article;
 
   return (
     <main className="px-8 py-8 pb-24 lg:w-3/5">
@@ -106,17 +115,7 @@ export default async function ArticlePage({ params }: Props) {
         {meta.date} · {meta.readingTime} min read
       </p>
       <div className="max-w-[65ch] text-(--ctp-text)">
-        <MDXRemote
-          source={content}
-          components={mdxComponents}
-          options={{
-            mdxOptions: {
-              rehypePlugins: [
-                [rehypePrettyCode as any, { theme: "catppuccin-macchiato" }],
-              ],
-            },
-          }}
-        />
+        <Content components={mdxComponents} />
       </div>
     </main>
   );

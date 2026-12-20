@@ -22,13 +22,6 @@ export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem("${THEME_STORAG
   THEMES.map((t) => t.id),
 )}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
 
-const listeners = new Set<() => void>();
-
-export function subscribeTheme(cb: () => void) {
-  listeners.add(cb);
-  return () => listeners.delete(cb);
-}
-
 /** The saved theme (what Esc reverts to). */
 export function getSavedTheme(): ThemeId {
   try {
@@ -69,5 +62,4 @@ export function saveTheme(id: ThemeId) {
   } catch {
     /* private mode: the theme still applies for this page */
   }
-  listeners.forEach((l) => l());
 }

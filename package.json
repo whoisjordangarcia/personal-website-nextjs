@@ -4,35 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "next dev",
     "build": "next build",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
-    "dev": "next dev --turbopack",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "typecheck": "tsc --noEmit",
-    "prettier:check": "prettier --check .",
-    "prettier:write": "prettier --write .",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "bun --bun oxfmt",
+    "format:check": "bun --bun oxfmt --check",
+    "knip": "knip",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "precommit": "bun run format:check && bun run lint && bun run test:unit",
+    "prepr": "bash scripts/prepr.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
-    "@libsql/client": "^0.18.0",
-    "@tanstack/react-query": "^5.108.4",
-    "@trpc/client": "^11.35.1",
-    "@trpc/server": "^11.35.1",
-    "@trpc/tanstack-react-query": "^11.35.1",
-    "drizzle-orm": "^0.45.4",
+    "@mdx-js/loader": "^3.1.1",
+    "@next/mdx": "16.4.6",
     "next": "16.4.6",
-    "next-mdx-remote-client": "^2.1.12",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rehype-pretty-code": "^0.14.6",
-    "superjson": "^2.2.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -40,29 +34,34 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^25.9.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "drizzle-kit": "^0.31.11",
-    "eslint": "^10.16.0",
-    "eslint-config-jordangarcia": "^1.1.0",
-    "eslint-config-next": "16.4.6",
-    "eslint-plugin-drizzle": "^0.2.3",
+    "@typescript-eslint/utils": "^8.76.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "happy-dom": "^21.0.4",
-    "postcss": "^8.5.34",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "knip": "^6.56.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-config-sahgood": "^1.0.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "postcss": "^8.5.35",
+    "rehype-pretty-code": "^0.14.6",
+    "remark-frontmatter": "^5.0.0",
+    "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
-  },
-  "ct3aMetadata": {
-    "initVersion": "7.34.0"
-  },
-  "engines": {
-    "node": "24.x"
   },
   "overrides": {
     "esbuild": "^0.28.1"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "bun@1.5.0",
+  "ct3aMetadata": {
+    "initVersion": "7.34.0"
   }
 }

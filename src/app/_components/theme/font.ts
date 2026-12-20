@@ -1,5 +1,10 @@
 export type FontId =
-  "ioskeley" | "geist" | "jetbrains" | "fira" | "plex" | "system";
+  | "ioskeley"
+  | "geist"
+  | "jetbrains"
+  | "fira"
+  | "plex"
+  | "system";
 
 export const FONTS: { id: FontId; label: string; note: string }[] = [
   { id: "geist", label: "Geist Mono", note: "default" },

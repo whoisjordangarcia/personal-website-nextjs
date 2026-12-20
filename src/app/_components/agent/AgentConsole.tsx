@@ -55,7 +55,10 @@ export default function AgentConsole({
                   <span className="text-xs">(esc to interrupt)</span>
                 </p>
               ) : (
-                t.replies.map((r, i) => <ReplyView key={i} reply={r} />)
+                t.replies.map((r, i) => (
+                  // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
+                  <ReplyView key={i} reply={r} />
+                ))
               )}
             </div>
           </div>
@@ -109,6 +112,7 @@ export function ReplyView({ reply }: { reply: Reply }) {
         </span>
         <div className="min-w-0 flex-1 space-y-0.5">
           {reply.lines.map((l, i) => (
+            // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
             <p key={i}>
               {l.label && (
                 <span className="inline-block w-[10ch] text-(--ctp-teal)">

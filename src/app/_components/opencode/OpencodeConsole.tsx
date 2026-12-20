@@ -56,6 +56,7 @@ export default function OpencodeConsole({
               ) : (
                 <>
                   {t.replies.map((r, i) => (
+                    // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
                     <OcReply key={i} reply={r} />
                   ))}
                   <OcMeta model={model} ms="0.4s" />
@@ -167,6 +168,7 @@ function OcReply({ reply }: { reply: Reply }) {
       />
       <ul className="mt-1 space-y-0.5 border-l border-(--ctp-surface0) pl-3 text-(--ctp-subtext0)">
         {reply.lines.map((l, i) => (
+          // oxlint-disable-next-line react/no-array-index-key -- static list, never reordered
           <li key={i}>
             {l.label && (
               <span className="inline-block w-[10ch] text-(--ctp-teal)">
