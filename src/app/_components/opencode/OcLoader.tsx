@@ -64,25 +64,20 @@ function useElapsed(reduced: boolean) {
 }
 
 /**
- * Pending-reply row: a peach-ruled panel with the scanner, a shimmering
- * fun verb, a live timer and the interrupt hint.
+ * The one pending-reply indicator, shown in the bottom bar: the scanner, a
+ * shimmering fun verb, a live timer and the interrupt hint.
  */
 export default function OcLoader({ verb = "Working" }: { verb?: string }) {
   const reduced = usePrefersReducedMotion();
   const elapsed = useElapsed(reduced);
 
   return (
-    <div
-      role="status"
-      className="flex flex-wrap items-center gap-x-3 gap-y-1 border-l-2 border-(--ctp-peach) bg-(--ctp-mantle) px-3 py-2"
-    >
-      <span className="text-base">
-        <OcScanner />
-      </span>
+    <span role="status" className="flex flex-wrap items-center gap-x-2">
+      <OcScanner />
       <span className="oc-shimmer font-bold">{verb}…</span>
-      <span className="text-xs text-(--ctp-overlay0) tabular-nums">
+      <span className="tabular-nums">
         {elapsed.toFixed(1)}s · esc interrupt
       </span>
-    </div>
+    </span>
   );
 }

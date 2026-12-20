@@ -5,8 +5,8 @@ import { Analytics } from "./Analytics";
 // Mock the env module
 vi.mock("@/env", () => ({
   env: {
-    NEXT_PUBLIC_UMAMI_WEBSITE_ID: "test-website-id",
-    NEXT_PUBLIC_UMAMI_SCRIPT_URL: "https://analytics.example.com/script.js",
+    NEXT_PUBLIC_TALLY_WEBSITE_ID: "test-website-id",
+    NEXT_PUBLIC_TALLY_SCRIPT_URL: "https://analytics.example.com/script.js",
   },
 }));
 
@@ -85,8 +85,8 @@ describe("Analytics without config", () => {
     vi.resetModules();
     vi.doMock("@/env", () => ({
       env: {
-        NEXT_PUBLIC_UMAMI_WEBSITE_ID: undefined,
-        NEXT_PUBLIC_UMAMI_SCRIPT_URL: undefined,
+        NEXT_PUBLIC_TALLY_WEBSITE_ID: undefined,
+        NEXT_PUBLIC_TALLY_SCRIPT_URL: undefined,
       },
     }));
   });
