@@ -9,7 +9,6 @@ import {
 } from "next/font/google";
 import { Suspense } from "react";
 
-import { TRPCReactProvider } from "@/trpc/react";
 import { Analytics } from "./_components/Analytics";
 import { FONT_BOOT_SCRIPT } from "./_components/theme/font";
 import { THEME_BOOT_SCRIPT } from "./_components/theme/theme";
@@ -85,7 +84,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${siteUrl}/opengraph-image`,
+        url: `${siteUrl}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
@@ -100,7 +99,7 @@ export const metadata: Metadata = {
     creator: "@whoisjordangarcia",
     images: [
       {
-        url: `${siteUrl}/opengraph-image`,
+        url: `${siteUrl}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
@@ -154,7 +153,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <TRPCReactProvider>{children}</TRPCReactProvider>
+        {children}
       </body>
     </html>
   );

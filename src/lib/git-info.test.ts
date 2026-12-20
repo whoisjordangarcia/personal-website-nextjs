@@ -10,7 +10,7 @@ describe("gitInfoFrom", () => {
     });
   });
 
-  it("reads a Vercel preview deployment", () => {
+  it("reads a preview deployment", () => {
     expect(
       gitInfoFrom({
         VERCEL_GIT_COMMIT_REF: "feat/x",
