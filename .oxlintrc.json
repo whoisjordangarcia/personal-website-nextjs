@@ -1,19 +1,4 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./node_modules/oxlint-config-sahgood/oxlint/next.json"],
-  "jsPlugins": ["eslint-plugin-drizzle"],
-  "rules": {
-    "drizzle/enforce-delete-with-where": [
-      "error",
-      {
-        "drizzleObjectName": ["db", "ctx.db"]
-      }
-    ],
-    "drizzle/enforce-update-with-where": [
-      "error",
-      {
-        "drizzleObjectName": ["db", "ctx.db"]
-      }
-    ]
-  }
+  "extends": ["./node_modules/oxlint-config-sahgood/oxlint/next.json"]
 }

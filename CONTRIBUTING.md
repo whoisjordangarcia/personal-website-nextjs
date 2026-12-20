@@ -7,8 +7,7 @@ Thank you for your interest in contributing to this project!
 1. Fork and clone the repository
 2. Install dependencies with `bun install`
 3. Copy `.env.example` to `.env.local` and configure variables
-4. Run `bun run db:push` to set up the database
-5. Start the dev server with `bun run dev`
+4. Start the dev server with `bun run dev`
 
 ## Code Quality
 
@@ -37,5 +36,3 @@ bun run prepr
 
 - `src/app/` - Next.js pages and routes
 - `src/app/_components/` - React components
-- `src/server/` - Server-side code (tRPC, database)
-- `src/trpc/` - tRPC client utilities

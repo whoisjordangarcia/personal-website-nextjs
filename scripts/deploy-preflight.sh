@@ -10,9 +10,6 @@ set -uo pipefail
 
 problems=()
 
-# DATABASE_URL is a Worker secret (cf), not read from this shell. It must be
-# libsql://, https:// or wss://: the Worker's web client cannot open file: URLs.
-
 # Dev/test values must never reach production.
 if [[ "${NODE_ENV:-production}" != "production" ]]; then
   problems+=("NODE_ENV=${NODE_ENV} would build a development bundle; unset it")

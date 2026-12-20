@@ -19,10 +19,6 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // Server-side vars only reach the Worker when declared here. Plain vars
       // are read from the shell that runs the build/deploy.
-      // libsql/Turso URL for the tRPC post router (libsql:// or https://; a
-      // file: URL cannot work inside workerd). Only /api/trpc touches it.
-      // A secret because a Turso URL can carry its auth token.
-      DATABASE_URL: bindings.secret(),
       // Shown in the homepage status line (set by the deploy job from git).
       GIT_COMMIT_REF: bindings.text(process.env.GIT_COMMIT_REF || ""),
       GIT_COMMIT_SHA: bindings.text(process.env.GIT_COMMIT_SHA || ""),

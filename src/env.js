@@ -7,10 +7,6 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
-    // libsql/Turso URL for the tRPC post router. Optional: only /api/trpc
-    // needs it, and src/server/db throws when it is missing. On Workers it
-    // must be libsql:// or https:// (no file: URLs).
-    DATABASE_URL: z.string().url().optional(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
@@ -35,7 +31,6 @@ export const env = createEnv({
    * middlewares) or client-side so we need to destruct manually.
    */
   runtimeEnv: {
-    DATABASE_URL: process.env.DATABASE_URL,
     NODE_ENV: process.env.NODE_ENV,
     GIT_COMMIT_REF: process.env.GIT_COMMIT_REF,
     GIT_COMMIT_SHA: process.env.GIT_COMMIT_SHA,

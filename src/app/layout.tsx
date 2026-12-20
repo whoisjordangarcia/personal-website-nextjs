@@ -9,7 +9,6 @@ import {
 } from "next/font/google";
 import { Suspense } from "react";
 
-import { TRPCReactProvider } from "@/trpc/react";
 import { Analytics } from "./_components/Analytics";
 import { FONT_BOOT_SCRIPT } from "./_components/theme/font";
 import { THEME_BOOT_SCRIPT } from "./_components/theme/theme";
@@ -154,7 +153,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
-        <TRPCReactProvider>{children}</TRPCReactProvider>
+        {children}
       </body>
     </html>
   );

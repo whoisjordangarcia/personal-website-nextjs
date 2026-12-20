@@ -22,19 +22,16 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 
 ## Tech Stack
 
-| Category         | Technology                         |
-| ---------------- | ---------------------------------- |
-| **Runtime**      | Bun                                |
-| **Framework**    | Next.js 16 (App Router)            |
-| **UI**           | React 19, TypeScript               |
-| **Styling**      | Tailwind CSS 4, Catppuccin         |
-| **Fonts**        | Ioskeley Mono, Geist Sans          |
-| **API**          | tRPC 11                            |
-| **State**        | TanStack React Query 5             |
-| **Database**     | SQLite via @libsql/client, Drizzle |
-| **Validation**   | Zod                                |
-| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest        |
-| **Deployment**   | Cloudflare Workers via vinext      |
+| Category         | Technology                    |
+| ---------------- | ----------------------------- |
+| **Runtime**      | Bun                           |
+| **Framework**    | Next.js 16 (App Router)       |
+| **UI**           | React 19, TypeScript          |
+| **Styling**      | Tailwind CSS 4, Catppuccin    |
+| **Fonts**        | Ioskeley Mono, Geist Sans     |
+| **Validation**   | Zod                           |
+| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest   |
+| **Deployment**   | Cloudflare Workers via vinext |
 
 ## Getting Started
 
@@ -67,21 +64,12 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
    Edit `.env.local` and configure (Worker secrets can also go in a gitignored `.dev.vars`, which then becomes
    the only source of local secrets):
 
-   | Variable                       | Description                                                           |
-   | ------------------------------ | --------------------------------------------------------------------- |
-   | `DATABASE_URL`                 | Optional libsql/Turso URL for `/api/trpc` (`libsql://` or `https://`) |
-   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID                                            |
-   | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script                                          |
+   | Variable                       | Description                  |
+   | ------------------------------ | ---------------------------- |
+   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID   |
+   | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script |
 
-4. **Set up the database**
-
-   ```bash
-   bun run db:push        # Create/update schema
-   # or
-   bun run db:migrate     # Run generated migrations
-   ```
-
-5. **Start development server**
+4. **Start development server**
 
    ```bash
    bun run dev            # vite dev in workerd; prints the local URL
@@ -110,10 +98,6 @@ Deploys go through CI on every push to `main` (`bun run deploy`: preflight, buil
 | `bun run typecheck`    | Run TypeScript type checker         |
 | `bun run format:check` | Check code formatting (Oxfmt)       |
 | `bun run format`       | Format code with Oxfmt              |
-| `bun run db:generate`  | Generate Drizzle migrations         |
-| `bun run db:migrate`   | Run database migrations             |
-| `bun run db:push`      | Push schema changes to database     |
-| `bun run db:studio`    | Open Drizzle Studio UI              |
 
 ## Project Structure
 
@@ -124,19 +108,13 @@ personal-website-nextjs/
 │   │   ├── _components/        # React components
 │   │   │   ├── terminal/       # Terminal UI (HomeTerminal, TerminalLine)
 │   │   │   └── tmux/           # Tmux status bar component
-│   │   ├── api/trpc/           # tRPC API route handler
 │   │   ├── dotfiles/           # Dotfiles boot script endpoint
 │   │   ├── layout.tsx          # Root layout with fonts and providers
 │   │   └── page.tsx            # Homepage
-│   ├── server/                 # Server-side code
-│   │   ├── api/                # tRPC routers and configuration
-│   │   └── db/                 # Database connection and schema
-│   ├── trpc/                   # tRPC client utilities
 │   ├── styles/                 # Global CSS with Tailwind
 │   └── env.js                  # Environment variable validation
 ├── public/                     # Static assets
 │   └── fonts/                  # Ioskeley Mono font files
-├── drizzle/                    # Database migrations
 ├── docs/                       # Documentation assets
 └── [config files]              # Oxlint, Oxfmt, TypeScript, etc.
 ```
