@@ -33,7 +33,7 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 | **State**        | TanStack React Query 5             |
 | **Database**     | SQLite via @libsql/client, Drizzle |
 | **Validation**   | Zod                                |
-| **Code Quality** | ESLint, Prettier, Vitest           |
+| **Code Quality** | Oxlint, Oxfmt, Vitest              |
 | **Deployment**   | Vercel                             |
 
 ## Getting Started
@@ -93,19 +93,19 @@ bun start
 
 ## Scripts
 
-| Script                   | Description                          |
-| ------------------------ | ------------------------------------ |
-| `bun run dev`            | Start development server (Turbopack) |
-| `bun run build`          | Create production build              |
-| `bun start`              | Serve production build               |
-| `bun run lint`           | Run ESLint                           |
-| `bun run typecheck`      | Run TypeScript type checker          |
-| `bun run prettier:check` | Check code formatting                |
-| `bun run prettier:write` | Format code with Prettier            |
-| `bun run db:generate`    | Generate Drizzle migrations          |
-| `bun run db:migrate`     | Run database migrations              |
-| `bun run db:push`        | Push schema changes to database      |
-| `bun run db:studio`      | Open Drizzle Studio UI               |
+| Script                 | Description                          |
+| ---------------------- | ------------------------------------ |
+| `bun run dev`          | Start development server (Turbopack) |
+| `bun run build`        | Create production build              |
+| `bun start`            | Serve production build               |
+| `bun run lint`         | Run Oxlint                           |
+| `bun run typecheck`    | Run TypeScript type checker          |
+| `bun run format:check` | Check code formatting                |
+| `bun run format`       | Format code with Oxfmt               |
+| `bun run db:generate`  | Generate Drizzle migrations          |
+| `bun run db:migrate`   | Run database migrations              |
+| `bun run db:push`      | Push schema changes to database      |
+| `bun run db:studio`    | Open Drizzle Studio UI               |
 
 ## Project Structure
 
@@ -130,7 +130,7 @@ personal-website-nextjs/
 │   └── fonts/                  # Ioskeley Mono font files
 ├── drizzle/                    # Database migrations
 ├── docs/                       # Documentation assets
-└── [config files]              # ESLint, Prettier, TypeScript, etc.
+└── [config files]              # Oxlint, Oxfmt, TypeScript, etc.
 ```
 
 ## Acknowledgments

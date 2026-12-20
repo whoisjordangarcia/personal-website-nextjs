@@ -15,8 +15,8 @@ Thank you for your interest in contributing to this project!
 Before submitting changes, ensure all checks pass:
 
 ```bash
-bun run prettier:write    # Format code
-bun run lint:check        # Check for lint errors
+bun run format    # Format code
+bun run lint        # Check for lint errors
 bun run typecheck         # Check TypeScript types
 bun run build             # Verify build succeeds
 ```
@@ -30,8 +30,8 @@ bun run build             # Verify build succeeds
 
 ## Code Style
 
-- Code is formatted with Prettier
-- ESLint enforces consistent patterns
+- Code is formatted with Oxfmt
+- Oxlint enforces consistent patterns
 - TypeScript strict mode is enabled
 - Tailwind CSS is used for styling
 

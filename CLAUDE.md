@@ -33,15 +33,15 @@ There is no CI (no E2E suite yet). The husky pre-commit hook (`.husky/pre-commit
 installed by `bun install`) runs these — run the same before opening a PR:
 
 ```bash
-bun run prettier:check # prettier --check . (formatting — SEPARATE from lint)
-bun run lint           # eslint .       (correctness rules)
+bun run format:check # oxfmt --check  (formatting — SEPARATE from lint)
+bun run lint           # oxlint         (correctness rules)
 bun run typecheck      # tsc --noEmit
 SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bunx vitest run   # unit tests
 SKIP_ENV_VALIDATION=1 bun run build   # needs DATABASE_URL (from .env)
 ```
 
-Lint passing does NOT imply formatting passes — `prettier:check` is its own
-gate. Auto-fix formatting with `bun run prettier:write`.
+Lint passing does NOT imply formatting passes — `format:check` is its own
+gate. Auto-fix formatting with `bun run format`.
 
 Note: JSX text apostrophes must be escaped (`react/no-unescaped-entities`); use
 `&rsquo;`/`&apos;` rather than a bare `'`.

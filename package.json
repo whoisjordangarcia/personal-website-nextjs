@@ -9,27 +9,27 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "dev": "next dev --turbopack",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
+    "dev": "next dev",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "typecheck": "tsc --noEmit",
-    "prettier:check": "prettier --check .",
-    "prettier:write": "prettier --write .",
     "start": "next start",
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format:check": "bun --bun oxfmt --check",
+    "format": "bun --bun oxfmt"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
-    "@tanstack/react-query": "^5.108.4",
-    "@trpc/client": "^11.35.1",
-    "@trpc/server": "^11.35.1",
-    "@trpc/tanstack-react-query": "^11.35.1",
+    "@tanstack/react-query": "^5.108.9",
+    "@trpc/client": "^11.37.2",
+    "@trpc/server": "^11.37.2",
+    "@trpc/tanstack-react-query": "^11.37.2",
     "drizzle-orm": "^0.45.4",
-    "next": "16.4.6",
-    "next-mdx-remote-client": "^2.1.12",
+    "next": "16.5.3",
+    "next-mdx-remote-client": "^3.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-pretty-code": "^0.14.6",
@@ -40,31 +40,39 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
-    "@types/node": "^25.9.12",
-    "@types/react": "^19.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/utils": "^8.76.0",
     "drizzle-kit": "^0.31.11",
-    "eslint": "^10.16.0",
-    "eslint-config-jordangarcia": "^1.1.0",
-    "eslint-config-next": "16.4.6",
     "eslint-plugin-drizzle": "^0.2.3",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "postcss": "^8.5.34",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-config-sahgood": "^1.0.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
-  "ct3aMetadata": {
-    "initVersion": "7.34.0"
+  "overrides": {
+    "esbuild": "^0.28.1"
+  },
+  "lint-staged": {
+    "*": "bun --bun oxfmt --no-error-on-unmatched-pattern",
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
+      "oxlint --fix --deny-warnings",
+      "bun --bun oxfmt"
+    ]
   },
   "engines": {
     "node": "24.x"
   },
-  "overrides": {
-    "esbuild": "^0.28.1"
+  "ct3aMetadata": {
+    "initVersion": "7.34.0"
   }
 }

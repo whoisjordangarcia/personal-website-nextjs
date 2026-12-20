@@ -1,6 +1,5 @@
-# Local checks gate every commit; CI no longer runs them (there is no E2E suite yet).
-bun run prettier:check
+bunx lint-staged --concurrent false
 bun run lint
 bun run typecheck
 SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bunx vitest run
-SKIP_ENV_VALIDATION=1 bun run build
+SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bun run build
