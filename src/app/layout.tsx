@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${siteUrl}/opengraph-image`,
+        url: `${siteUrl}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     creator: "@whoisjordangarcia",
     images: [
       {
-        url: `${siteUrl}/opengraph-image`,
+        url: `${siteUrl}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
