@@ -13,6 +13,7 @@
     "format": "bun --bun oxfmt",
     "format:check": "bun --bun oxfmt --check",
     "knip": "knip",
+    "og": "bun scripts/og/generate.tsx",
     "test": "vitest",
     "test:run": "vitest run",
     "test:unit": "vitest run",

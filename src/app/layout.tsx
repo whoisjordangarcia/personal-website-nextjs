@@ -12,6 +12,17 @@ import { Suspense } from "react";
 import { Analytics } from "./_components/Analytics";
 import { FONT_BOOT_SCRIPT } from "./_components/theme/font";
 import { THEME_BOOT_SCRIPT } from "./_components/theme/theme";
+import { pageMetadata } from "@/lib/seo";
+import {
+  HOME_IMAGE_ALT,
+  HOME_TITLE,
+  PERSON,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  THEME_COLOR,
+  ogImagePath,
+} from "@/lib/site";
 
 // Geist Mono is the default site font, so it's preloaded. The others are
 // /config Font tab options: preload: false means they only download when a
@@ -40,94 +51,47 @@ const fontVars = [geistMono, jetbrainsMono, firaCode, plexMono]
   .map((f) => f.variable)
   .join(" ");
 
-const siteUrl = "https://jordangarcia.me";
-
-const description =
-  "Jordan Garcia — Senior Software Engineer specializing in TypeScript and Python. Building distributed systems from Palm Beach, Australia-born.";
-
 // viewport-fit=cover makes env(safe-area-inset-*) non-zero on iPhones, so
 // the fixed prompt bars can clear the home indicator.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1e1e2e",
+  themeColor: THEME_COLOR,
 };
 
+const home = pageMetadata({
+  path: "/",
+  title: HOME_TITLE,
+  socialTitle: HOME_TITLE,
+  description: SITE_DESCRIPTION,
+  image: ogImagePath.home,
+  imageAlt: HOME_IMAGE_ALT,
+});
+
+// Site-wide defaults; every page sets its own canonical URL and cards via
+// pageMetadata(). Icons come from the app/ file conventions (icon.svg,
+// apple-icon.png, favicon.ico).
 export const metadata: Metadata = {
-  title: "Jordan Garcia",
-  description,
+  ...home,
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s — ${SITE_NAME}` },
+  applicationName: SITE_NAME,
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
   keywords: [
     "Jordan Garcia",
     "Senior Software Engineer",
     "TypeScript",
     "Python",
-    "distributed systems",
+    "Bash",
     "Palm Beach",
+    "Nest Genomics",
     "full-stack developer",
   ],
-  authors: [{ name: "Jordan Garcia", url: siteUrl }],
-  creator: "Jordan Garcia",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
-  metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Jordan Garcia",
-    description,
-    url: siteUrl,
-    siteName: "Jordan Garcia",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Jordan Garcia",
-    description,
-    site: "@whoisjordangarcia",
-    creator: "@whoisjordangarcia",
-    images: [
-      {
-        url: `${siteUrl}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Jordan Garcia — Senior Software Engineer specializing in TypeScript, Python, and distributed systems",
-      },
-    ],
-  },
-};
-
-// Static JSON-LD structured data for Google Knowledge Panel
-// Content is a build-time constant, not user input — safe to serialize directly
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Jordan Garcia",
-  jobTitle: "Senior Software Engineer",
-  url: siteUrl,
-  sameAs: [
-    "https://linkedin.com/in/whoisjordangarcia",
-    "https://github.com/whoisjordangarcia",
-    "https://instagram.com/whoisjordangarcia",
-  ],
-  knowsAbout: ["TypeScript", "Python", "distributed systems"],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Palm Beach",
-    addressRegion: "FL",
-    addressCountry: "US",
-  },
+  // No canonical here: a layout's canonical would be inherited by pages
+  // that set none (like the 404). Each page sets its own.
+  alternates: undefined,
 };
 
 export default function RootLayout({
@@ -146,10 +110,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <Suspense fallback={null}>
           <Analytics />
         </Suspense>
