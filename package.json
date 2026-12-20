@@ -18,7 +18,9 @@
     "start": "next start",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:unit": "vitest run",
+    "prepr": "bash scripts/prepr.sh"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -56,13 +58,14 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
-  "ct3aMetadata": {
-    "initVersion": "7.34.0"
+  "overrides": {
+    "esbuild": "^0.28.1"
   },
   "engines": {
     "node": "24.x"
   },
-  "overrides": {
-    "esbuild": "^0.28.1"
+  "packageManager": "bun@1.5.0",
+  "ct3aMetadata": {
+    "initVersion": "7.34.0"
   }
 }

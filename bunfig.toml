@@ -1,0 +1,6 @@
+# Supply-chain cooldown (Sahgood standard): only install versions published at
+# least 3 days ago, so a compromised release is usually caught and pulled first.
+# oxlint-config-sahgood is the owner's own package, so it always installs at latest.
+[install]
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["oxlint-config-sahgood"]
