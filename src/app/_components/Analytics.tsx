@@ -35,9 +35,18 @@ function isExternalLink(href: string): boolean {
   }
 }
 
+const TALLY_SCRIPT_URL = "https://tally.sahgood.com/script.js";
+const TALLY_WEBSITE_ID = "fc443b28-935e-4441-8347-83a4ad6cd7d8";
+
 export function Analytics() {
-  const websiteId = env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
-  const scriptUrl = env.NEXT_PUBLIC_UMAMI_SCRIPT_URL;
+  // Tally (self-hosted, Umami-compatible). Public values, so they live in code rather than in
+  // Vercel env vars; NEXT_PUBLIC_UMAMI_* override them only as a
+  // matching pair pointing at a Tally host.
+  // The pair only comes from env when env points at a Tally host, so an old Umami Cloud id left in
+  // Vercel can never be sent to Tally (or vice versa).
+  const envIsTally = env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.includes("tally.sahgood.com") ?? false;
+  const websiteId = envIsTally ? env.NEXT_PUBLIC_UMAMI_WEBSITE_ID : TALLY_WEBSITE_ID;
+  const scriptUrl = envIsTally ? env.NEXT_PUBLIC_UMAMI_SCRIPT_URL : TALLY_SCRIPT_URL;
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const scrollDepthTracked = useRef<Set<number>>(new Set());
