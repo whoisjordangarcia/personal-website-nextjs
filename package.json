@@ -17,9 +17,10 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "prepare": "husky",
+    "prepare": "git config extensions.worktreeConfig true && git config --worktree core.hooksPath .githooks || true",
     "format:check": "bun --bun oxfmt --check",
-    "format": "bun --bun oxfmt"
+    "format": "bun --bun oxfmt",
+    "test:unit": "SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db vitest run"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -48,8 +49,6 @@
     "drizzle-kit": "^0.31.11",
     "eslint-plugin-drizzle": "^0.2.3",
     "happy-dom": "^21.0.4",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-config-sahgood": "^1.0.0",
@@ -61,13 +60,6 @@
   },
   "overrides": {
     "esbuild": "^0.28.1"
-  },
-  "lint-staged": {
-    "*": "bun --bun oxfmt --no-error-on-unmatched-pattern",
-    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
-      "oxlint --fix --deny-warnings",
-      "bun --bun oxfmt"
-    ]
   },
   "engines": {
     "node": "24.x"

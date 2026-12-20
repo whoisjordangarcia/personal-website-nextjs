@@ -29,7 +29,7 @@ prefix with `SKIP_ENV_VALIDATION=1`.
 
 ## Local gates (must all pass before committing)
 
-There is no CI (no E2E suite yet). The husky pre-commit hook (`.husky/pre-commit`,
+There is no CI (no E2E suite yet). The plain git pre-commit hook (`.githooks/pre-commit`,
 installed by `bun install`) runs these — run the same before opening a PR:
 
 ```bash

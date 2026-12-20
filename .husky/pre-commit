@@ -1,5 +1,0 @@
-bunx lint-staged --concurrent false
-bun run lint
-bun run typecheck
-SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bunx vitest run
-SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bun run build
