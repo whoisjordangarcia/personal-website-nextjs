@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getAllArticles, getArticle } from "./articles";
+import { getAllArticles, getArticle, loadArticleContent } from "./articles";
 
 const FIXTURES = import.meta.glob<string>("./__fixtures__/articles/*.mdx", {
   query: "?raw",
@@ -41,5 +41,24 @@ describe("getArticle", () => {
 
   it("throws for a slug that does not exist", async () => {
     await expect(getArticle("does-not-exist", FIXTURES)).rejects.toThrow();
+  });
+});
+
+describe("loadArticleContent", () => {
+  const Body = () => null;
+  const modules = {
+    "../content/articles/test-article-one.mdx": () => Promise.resolve(Body),
+  };
+
+  it("loads the compiled body for a slug", async () => {
+    await expect(loadArticleContent("test-article-one", modules)).resolves.toBe(
+      Body,
+    );
+  });
+
+  it("throws for a slug that does not exist", async () => {
+    await expect(loadArticleContent("nope", modules)).rejects.toThrow(
+      /not found/,
+    );
   });
 });

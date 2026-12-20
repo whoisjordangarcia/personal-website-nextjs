@@ -45,15 +45,16 @@ jordangarcia.me: a terminal-themed personal site and blog. Next.js App Router ru
 - `src/app/` routes; `src/app/_components/` UI (agent and opencode skins, theme/font menu); the homepage text lives
   in `src/app/_components/agent/` and `opencode/`, not in markdown.
 - `src/content/articles/*.mdx` articles, bundled with `import.meta.glob` (`src/lib/articles.ts`).
-- `src/lib/` helpers (security headers, env, git info, shiki highlighter); `src/server/` tRPC + Drizzle
+- `src/lib/` helpers (security headers, env, git info, frontmatter); `src/server/` tRPC + Drizzle
   (`db/schema.ts`), migrations in `drizzle/`.
 - Tests sit next to the code as `*.test.ts(x)`; shell scripts in `scripts/`.
 
 ## Traps
 
 - A Worker has no filesystem: never read files at request time; bundle content with `import.meta.glob`.
-- New code-block language in an article? Add its grammar to `src/lib/shiki.ts` (vite aliases `shiki` to it to keep
-  the Worker small); unknown languages render as plain text.
+- Articles are compiled to components at build time by the `@mdx-js/rollup` plugin in `vite.config.ts` (code
+  highlighting included). Never evaluate MDX at runtime: Workers forbid `new Function`. Frontmatter is the flat
+  `key: value` subset `src/lib/frontmatter.ts` parses.
 - The free plan caps the Worker at 3 MiB gzipped; `scripts/worker-size.sh` gates it (JS + WASM). Don't add `next/og`
   image routes or other WASM-heavy deps; the OG image is the static `public/opengraph-image.png`.
 - Security headers live in `src/lib/security-headers.mjs` (wired in `next.config.js`). If a CSP `script-src` is
