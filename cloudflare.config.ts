@@ -5,6 +5,9 @@ export default defineConfig({
     name: "jordangarcia-me",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-19",
+    // Keep the workers.dev URL for testing until jordangarcia.me moves (cf
+    // disables it by default when no domains are set).
+    workersDev: true,
     // Owner: add the hostname(s) once DNS for jordangarcia.me is on Cloudflare.
     // Until then `cf deploy` gives a workers.dev URL to test on.
     assets: {
