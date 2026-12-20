@@ -63,10 +63,10 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 
    Edit `.env.local` and configure:
 
-   | Variable                       | Description                  |
-   | ------------------------------ | ---------------------------- |
-   | `NEXT_PUBLIC_TALLY_WEBSITE_ID` | Tally website ID             |
-   | `NEXT_PUBLIC_TALLY_SCRIPT_URL` | URL to the Tally tracker     |
+   | Variable                       | Description              |
+   | ------------------------------ | ------------------------ |
+   | `NEXT_PUBLIC_TALLY_WEBSITE_ID` | Tally website ID         |
+   | `NEXT_PUBLIC_TALLY_SCRIPT_URL` | URL to the Tally tracker |
 
 4. **Start development server**
 

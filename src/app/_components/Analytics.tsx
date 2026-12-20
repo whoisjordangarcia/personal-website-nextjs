@@ -44,9 +44,14 @@ export function Analytics() {
   // matching pair pointing at a Tally host.
   // The pair only comes from env when env points at a Tally host, so a stale id left in
   // Vercel can never be sent to Tally (or vice versa).
-  const envIsTally = env.NEXT_PUBLIC_TALLY_SCRIPT_URL?.includes("tally.sahgood.com") ?? false;
-  const websiteId = envIsTally ? env.NEXT_PUBLIC_TALLY_WEBSITE_ID : TALLY_WEBSITE_ID;
-  const scriptUrl = envIsTally ? env.NEXT_PUBLIC_TALLY_SCRIPT_URL : TALLY_SCRIPT_URL;
+  const envIsTally =
+    env.NEXT_PUBLIC_TALLY_SCRIPT_URL?.includes("tally.sahgood.com") ?? false;
+  const websiteId = envIsTally
+    ? env.NEXT_PUBLIC_TALLY_WEBSITE_ID
+    : TALLY_WEBSITE_ID;
+  const scriptUrl = envIsTally
+    ? env.NEXT_PUBLIC_TALLY_SCRIPT_URL
+    : TALLY_SCRIPT_URL;
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const scrollDepthTracked = useRef<Set<number>>(new Set());
