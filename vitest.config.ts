@@ -30,9 +30,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(import.meta.dirname, "./src"),
-      // Next.js resolves "server-only" itself (no npm package installed);
-      // give tests an empty module so server files can be imported here.
-      "server-only": resolve(import.meta.dirname, "./src/test/server-only.ts"),
     },
   },
 });
