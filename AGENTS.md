@@ -47,7 +47,11 @@ owner's choice; it stays there). No API and no database: it is all static pages.
 - Articles are compiled to components at build time by `@next/mdx` (`next.config.js`; code highlighting
   included, plugins named as strings for Turbopack). Don't go back to evaluating MDX per request. Frontmatter is
   the flat `key: value` subset `src/lib/frontmatter.ts` parses; `remark-frontmatter` keeps it out of the body.
-- The OG image is the static `public/opengraph-image.png`; don't add a `next/og` route to regenerate it.
+- Share cards and icons are static files made by `bun run og` (`scripts/og/`: `public/opengraph-image.png`,
+  `public/og/**`, `public/icon-*.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`). Re-run it after adding or
+  retitling an article (`share-cards.test.ts` fails until you do); don't add a `next/og` route (it ships its WASM).
+- SEO facts live in `src/lib/site.ts`; pages get canonical + Open Graph/Twitter cards from `pageMetadata()`
+  (`src/lib/seo.ts`) and JSON-LD from `src/lib/json-ld.ts`. `/llms.txt` is built from the same data.
 - Security headers live in `src/lib/security-headers.mjs` (wired in `next.config.js`). If a CSP `script-src` is
   ever added, allow `https://tally.sahgood.com` and the inline theme/font boot scripts.
 - JSX text apostrophes: use `&rsquo;`/`&apos;`. Colors: Catppuccin CSS variables (`text-(--ctp-*)`).

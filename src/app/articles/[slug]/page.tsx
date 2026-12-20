@@ -1,5 +1,10 @@
 import { getAllArticles, getArticle, loadArticleContent } from "@/lib/articles";
+import { articleJsonLd } from "@/lib/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { ogImagePath } from "@/lib/site";
 import Link from "next/link";
+
+import { JsonLd } from "../../_components/JsonLd";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -72,12 +77,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const { meta } = await getArticle(slug);
-    return {
-      title: `${meta.title} — Jordan Garcia`,
+    return pageMetadata({
+      path: `/articles/${meta.slug}`,
+      title: meta.title,
       description: meta.description,
-    };
+      image: ogImagePath.article(meta.slug),
+      imageAlt: `${meta.title}, an article by Jordan Garcia (${meta.readingTime} min read)`,
+      // og:site_name already says whose it is; keep the share title clean.
+      socialTitle: meta.title,
+      article: { publishedTime: meta.date },
+    });
   } catch {
-    return { title: "Article Not Found — Jordan Garcia" };
+    return { title: "Article Not Found" };
   }
 }
 
@@ -99,8 +110,13 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <main className="px-8 py-8 pb-24 lg:w-3/5">
-      <nav className="text-sm text-(--ctp-overlay0)">
-        <Link href="/" className="text-(--ctp-teal) hover:underline">
+      <JsonLd data={articleJsonLd(meta)} />
+      <nav aria-label="Breadcrumb" className="text-sm text-(--ctp-overlay0)">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="text-(--ctp-teal) hover:underline"
+        >
           ~
         </Link>
         {" / "}
@@ -112,7 +128,15 @@ export default async function ArticlePage({ params }: Props) {
         {meta.title}
       </h1>
       <p className="mb-8 text-sm text-(--ctp-overlay0)">
-        {meta.date} · {meta.readingTime} min read
+        <time dateTime={meta.date}>{meta.date}</time> · {meta.readingTime} min
+        read · by{" "}
+        <Link
+          href="/"
+          rel="author"
+          className="text-(--ctp-teal) hover:underline"
+        >
+          Jordan Garcia
+        </Link>
       </p>
       <div className="max-w-[65ch] text-(--ctp-text)">
         <Content components={mdxComponents} />
