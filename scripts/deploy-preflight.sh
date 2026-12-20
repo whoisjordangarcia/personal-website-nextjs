@@ -10,13 +10,12 @@ set -uo pipefail
 
 problems=()
 
-# The Worker uses @libsql/client's web client, which cannot open file: URLs.
-db="${DATABASE_URL:-}"
-if [[ -n "$db" && "$db" != libsql://* && "$db" != https://* && "$db" != wss://* ]]; then
-  problems+=("DATABASE_URL must be a libsql://, https:// or wss:// URL on Workers (file: and http:// are local only)")
-fi
-if [[ -z "$db" ]]; then
-  echo "note: DATABASE_URL is not set; /api/trpc will answer errors (no page uses it)." >&2
+# DATABASE_URL is a Worker secret (cf), not read from this shell. It must be
+# libsql://, https:// or wss://: the Worker's web client cannot open file: URLs.
+
+# Dev/test values must never reach production.
+if [[ "${NODE_ENV:-production}" != "production" ]]; then
+  problems+=("NODE_ENV=${NODE_ENV} would build a development bundle; unset it")
 fi
 
 if [[ -z "${GIT_COMMIT_SHA:-}" ]]; then
