@@ -113,18 +113,3 @@ jobs:
       # Preflight, build and deploy (no D1: nothing to migrate).
       - name: Deploy
         run: bun run deploy
-
-  notify:
-    name: Discord Notify
-    if: ${{ always() && github.event_name == 'push' }}
-    needs: [check, deploy]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    steps:
-      - uses: whoisjordangarcia/ci-notify@v1
-        with:
-          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          needs: ${{ toJSON(needs) }}
-          billing-token: ${{ secrets.BILLING_TOKEN }}
