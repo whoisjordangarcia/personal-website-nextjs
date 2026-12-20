@@ -1,11 +1,8 @@
 import { describe, it, expect } from "vitest";
+import { resolve } from "node:path";
 import { getAllArticles, getArticle, loadArticleContent } from "./articles";
 
-const FIXTURES = import.meta.glob<string>("./__fixtures__/articles/*.mdx", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+const FIXTURES = resolve(import.meta.dirname, "./__fixtures__/articles");
 
 describe("getAllArticles", () => {
   it("returns all articles as ArticleMeta objects", async () => {
@@ -46,9 +43,10 @@ describe("getArticle", () => {
 
 describe("loadArticleContent", () => {
   const Body = () => null;
-  const modules = {
-    "../content/articles/test-article-one.mdx": () => Promise.resolve(Body),
-  };
+  const modules = (slug: string) =>
+    slug === "test-article-one"
+      ? Promise.resolve({ default: Body })
+      : Promise.reject(new Error("Cannot find module"));
 
   it("loads the compiled body for a slug", async () => {
     await expect(loadArticleContent("test-article-one", modules)).resolves.toBe(
@@ -58,6 +56,12 @@ describe("loadArticleContent", () => {
 
   it("throws for a slug that does not exist", async () => {
     await expect(loadArticleContent("nope", modules)).rejects.toThrow(
+      /not found/,
+    );
+  });
+
+  it("refuses a slug that is not a file name", async () => {
+    await expect(loadArticleContent("../x", modules)).rejects.toThrow(
       /not found/,
     );
   });

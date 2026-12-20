@@ -2,10 +2,9 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "src/app/**/{page,layout,loading,error,not-found,global-error,template,default,route,opengraph-image,twitter-image,icon,apple-icon,sitemap,robots,manifest}.{ts,tsx}",
-    "src/env.js",
-    "cloudflare.config.ts"
+    "src/env.js"
   ],
   "project": ["**/*.{ts,tsx,mjs,cjs,js,css}"],
   "ignoreExportsUsedInFile": true,
-  "ignoreDependencies": ["@typescript-eslint/utils"]
+  "ignoreDependencies": ["@typescript-eslint/utils", "postcss-load-config"]
 }

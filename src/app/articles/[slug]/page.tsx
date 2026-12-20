@@ -60,6 +60,9 @@ const mdxComponents = {
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Only the prerendered articles exist; any other slug is a 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const articles = await getAllArticles();
   return articles.map((a) => ({ slug: a.slug }));

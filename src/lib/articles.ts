@@ -1,3 +1,7 @@
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { MDXContent } from "mdx/types";
+
 import { parseFrontmatter } from "./frontmatter";
 
 export type ArticleMeta = {
@@ -13,14 +17,16 @@ export type Article = {
   content: string;
 };
 
-/** Raw MDX sources keyed by path; the file name (minus .mdx) is the slug. */
-type Sources = Record<string, string>;
-
-// Bundled at build time: a Worker has no filesystem to read them from.
-const ARTICLES: Sources = import.meta.glob<string>(
-  "../content/articles/*.mdx",
-  { query: "?raw", import: "default", eager: true },
-);
+/**
+ * Path of an article source. The default branch is statically scoped so
+ * Next's file tracing ships only src/content/articles with the server (the
+ * homepage reads them per request); tests pass their own `dir`.
+ */
+function sourcePath(file: string, dir?: string): string {
+  return dir
+    ? join(/*turbopackIgnore: true*/ dir, file)
+    : join(process.cwd(), "src/content/articles", file);
+}
 
 function metaFrom(data: Record<string, unknown>): ArticleMeta {
   return {
@@ -32,45 +38,50 @@ function metaFrom(data: Record<string, unknown>): ArticleMeta {
   };
 }
 
-export async function getAllArticles(
-  sources: Sources = ARTICLES,
-): Promise<ArticleMeta[]> {
-  const articles = Object.values(sources).map((raw) =>
-    metaFrom(parseFrontmatter(raw).data),
+export async function getAllArticles(dir?: string): Promise<ArticleMeta[]> {
+  const files = (await readdir(sourcePath("", dir))).filter((f) =>
+    f.endsWith(".mdx"),
   );
-  return Promise.resolve(articles.sort((a, b) => b.date.localeCompare(a.date)));
+  const articles = await Promise.all(
+    files.map(async (file) =>
+      metaFrom(
+        parseFrontmatter(await readFile(sourcePath(file, dir), "utf-8")).data,
+      ),
+    ),
+  );
+  return articles.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** What an article's compiled MDX module exports (vite.config.ts compiles it). */
-export type ArticleContent = (props: {
-  components?: Record<string, unknown>;
-}) => React.ReactNode;
+/** Article slugs are file names; anything else never reaches the filesystem. */
+const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
-// Compiled to components at build time; loaded only when a page renders.
-const CONTENT = import.meta.glob<ArticleContent>("../content/articles/*.mdx", {
-  import: "default",
-});
+export async function getArticle(slug: string, dir?: string): Promise<Article> {
+  if (!SLUG.test(slug)) throw new Error(`Article not found: ${slug}`);
+  const { data, content } = parseFrontmatter(
+    await readFile(sourcePath(`${slug}.mdx`, dir), "utf-8"),
+  );
+  return { meta: metaFrom(data), content };
+}
+
+/** The article's body, compiled to a component at build time (@next/mdx). */
+export type ArticleContent = MDXContent;
+
+type Loader = (slug: string) => Promise<{ default: ArticleContent }>;
+
+const loadCompiled: Loader = (slug) =>
+  import(`../content/articles/${slug}.mdx`) as Promise<{
+    default: ArticleContent;
+  }>;
 
 /** The article's body as a component; throws for an unknown slug. */
 export async function loadArticleContent(
   slug: string,
-  modules: Record<string, () => Promise<ArticleContent>> = CONTENT,
+  load: Loader = loadCompiled,
 ): Promise<ArticleContent> {
-  const load = Object.entries(modules).find(([path]) =>
-    path.endsWith(`/${slug}.mdx`),
-  )?.[1];
-  if (!load) throw new Error(`Article not found: ${slug}`);
-  return load();
-}
-
-export async function getArticle(
-  slug: string,
-  sources: Sources = ARTICLES,
-): Promise<Article> {
-  const entry = Object.entries(sources).find(([path]) =>
-    path.endsWith(`/${slug}.mdx`),
-  );
-  if (!entry) throw new Error(`Article not found: ${slug}`);
-  const { data, content } = parseFrontmatter(entry[1]);
-  return Promise.resolve({ meta: metaFrom(data), content });
+  if (!SLUG.test(slug)) throw new Error(`Article not found: ${slug}`);
+  try {
+    return (await load(slug)).default;
+  } catch {
+    throw new Error(`Article not found: ${slug}`);
+  }
 }

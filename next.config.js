@@ -1,3 +1,5 @@
+import createMDX from "@next/mdx";
+
 import { securityHeaderRules } from "./src/lib/security-headers.mjs";
 
 /**
@@ -22,4 +24,18 @@ const config = {
   },
 };
 
-export default config;
+/**
+ * Articles (src/content/articles/*.mdx) compile to components at build time,
+ * with code highlighted then too, so no MDX compiler or shiki runs per
+ * request. Plugins are named as strings so Turbopack can pass them to the
+ * loader; remark-frontmatter keeps the YAML header out of the rendered body
+ * (src/lib/articles.ts reads it from the file).
+ */
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-frontmatter"],
+    rehypePlugins: [["rehype-pretty-code", { theme: "catppuccin-macchiato" }]],
+  },
+});
+
+export default withMDX(config);
