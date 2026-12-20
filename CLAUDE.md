@@ -27,15 +27,17 @@ DATABASE_URL="file:local.db" bun run dev # http://localhost:3000
 `local.db` is gitignored. To skip env validation entirely (e.g. for builds):
 prefix with `SKIP_ENV_VALIDATION=1`.
 
-## CI gates (must all pass before pushing)
+## Local gates (must all pass before committing)
 
-CI runs these in order — run the same locally before committing:
+There is no CI (no E2E suite yet). The husky pre-commit hook (`.husky/pre-commit`,
+installed by `bun install`) runs these — run the same before opening a PR:
 
 ```bash
-bun run typecheck      # tsc --noEmit
-bun run lint           # eslint .       (correctness rules)
 bun run prettier:check # prettier --check . (formatting — SEPARATE from lint)
-bunx vitest run        # 108+ unit tests (needs DATABASE_URL set)
+bun run lint           # eslint .       (correctness rules)
+bun run typecheck      # tsc --noEmit
+SKIP_ENV_VALIDATION=1 DATABASE_URL=file:ci.db bunx vitest run   # unit tests
+SKIP_ENV_VALIDATION=1 bun run build   # needs DATABASE_URL (from .env)
 ```
 
 Lint passing does NOT imply formatting passes — `prettier:check` is its own

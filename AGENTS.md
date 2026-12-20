@@ -10,7 +10,9 @@ These instructions apply to the entire repository.
 - Verify the build with `bun run build`.
 - Execute end-to-end tests with `bun run test:e2e` (install browsers once via `bun run test:e2e:install`).
 
-Ensure these commands pass before committing changes.
+Ensure these commands pass before committing changes. The husky pre-commit hook runs
+`prettier:check`, `lint`, `typecheck`, the unit tests and `build`; there is no CI (no E2E suite
+yet), so never bypass it with `--no-verify`.
 
 ## Logging
 
