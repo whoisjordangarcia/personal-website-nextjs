@@ -33,14 +33,15 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 | **State**        | TanStack React Query 5             |
 | **Database**     | SQLite via @libsql/client, Drizzle |
 | **Validation**   | Zod                                |
-| **Code Quality** | Oxlint, Oxfmt, Vitest              |
-| **Deployment**   | Vercel                             |
+| **Code Quality** | Oxlint, Oxfmt, Knip, Vitest        |
+| **Deployment**   | Cloudflare Workers via vinext      |
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) (v1.0+)
+- [Bun](https://bun.sh) 1.5 (pinned in `package.json`)
+- Node 26 (`.nvmrc`; vite and `cf` need its TypeScript stripping)
 
 ### Installation
 
@@ -63,12 +64,14 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
    cp .env.example .env.local
    ```
 
-   Edit `.env.local` and configure:
+   Edit `.env.local` and configure (Worker secrets can also go in a gitignored `.dev.vars`, which then becomes
+   the only source of local secrets):
 
-   | Variable                       | Description                  |
-   | ------------------------------ | ---------------------------- |
-   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID   |
-   | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script |
+   | Variable                       | Description                                                           |
+   | ------------------------------ | --------------------------------------------------------------------- |
+   | `DATABASE_URL`                 | Optional libsql/Turso URL for `/api/trpc` (`libsql://` or `https://`) |
+   | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami analytics website ID                                            |
+   | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | URL to Umami tracking script                                          |
 
 4. **Set up the database**
 
@@ -81,31 +84,36 @@ A terminal-themed personal portfolio website featuring a CLI aesthetic with anim
 5. **Start development server**
 
    ```bash
-   bun run dev            # Opens http://localhost:3000
+   bun run dev            # vite dev in workerd; prints the local URL
    ```
 
 ### Production Build
 
 ```bash
-bun run build
-bun start
+bun run build          # vite build: Worker + prerendered pages in .cloudflare/output
+bun run preview        # serve the built Worker locally
 ```
+
+Deploys go through CI on every push to `main` (`bun run deploy`: preflight, build, `vinext-cloudflare deploy`).
 
 ## Scripts
 
-| Script                 | Description                          |
-| ---------------------- | ------------------------------------ |
-| `bun run dev`          | Start development server (Turbopack) |
-| `bun run build`        | Create production build              |
-| `bun start`            | Serve production build               |
-| `bun run lint`         | Run Oxlint                           |
-| `bun run typecheck`    | Run TypeScript type checker          |
-| `bun run format:check` | Check code formatting (Oxfmt)        |
-| `bun run format`       | Format code with Oxfmt               |
-| `bun run db:generate`  | Generate Drizzle migrations          |
-| `bun run db:migrate`   | Run database migrations              |
-| `bun run db:push`      | Push schema changes to database      |
-| `bun run db:studio`    | Open Drizzle Studio UI               |
+| Script                 | Description                         |
+| ---------------------- | ----------------------------------- |
+| `bun run dev`          | Start development server (vite)     |
+| `bun run build`        | Create production build             |
+| `bun run preview`      | Serve the built Worker locally      |
+| `bun run prepr`        | Every check, before opening a PR    |
+| `bun run knip`         | Find unused files, exports and deps |
+| `bun run test:unit`    | Run unit tests                      |
+| `bun run lint`         | Run Oxlint                          |
+| `bun run typecheck`    | Run TypeScript type checker         |
+| `bun run format:check` | Check code formatting (Oxfmt)       |
+| `bun run format`       | Format code with Oxfmt              |
+| `bun run db:generate`  | Generate Drizzle migrations         |
+| `bun run db:migrate`   | Run database migrations             |
+| `bun run db:push`      | Push schema changes to database     |
+| `bun run db:studio`    | Open Drizzle Studio UI              |
 
 ## Project Structure
 
