@@ -1,0 +1,47 @@
+name: Tally release marker
+
+# Adds a marker on the Tally Overview chart when a GitHub Release is published, using the
+# release tag as the name and the release notes as the description. Runs on sahgood-infra.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  tally-release:
+    runs-on: [self-hosted, proxmox]
+    timeout-minutes: 5
+    steps:
+      - name: Add marker in Tally
+        env:
+          TALLY_RELEASE_TOKEN: ${{ secrets.TALLY_RELEASE_TOKEN }}
+          SITE_ID: "fc443b28-935e-4441-8347-83a4ad6cd7d8"
+          REL_TAG: ${{ github.event.release.tag_name }}
+          REL_NAME: ${{ github.event.release.name }}
+          REL_BODY: ${{ github.event.release.body }}
+          REL_PUBLISHED: ${{ github.event.release.published_at }}
+        run: |
+          if [ -z "$TALLY_RELEASE_TOKEN" ]; then
+            echo "::warning title=Tally release marker::TALLY_RELEASE_TOKEN secret is not set; skipping."
+            exit 0
+          fi
+          name="$REL_TAG"
+          if [ -n "$REL_NAME" ] && [ "$REL_NAME" != "$REL_TAG" ]; then
+            name="$REL_TAG · $REL_NAME"
+          fi
+          name="${name:0:120}"
+          desc="${REL_BODY:0:2000}"
+          ts=$(date -u -d "$REL_PUBLISHED" +%s%3N 2>/dev/null || date -u +%s%3N)
+          payload=$(jq -n --arg site "$SITE_ID" --arg name "$name" --arg description "$desc" --argjson ts "$ts" \
+            '{site:$site,name:$name,description:$description,ts:$ts}')
+          code=$(curl -sS --max-time 20 -o /tmp/tally-release-response -w '%{http_code}' \
+            -X POST https://tally.arickho.workers.dev/api/releases \
+            -H 'content-type: application/json' \
+            -H "Authorization: Bearer $TALLY_RELEASE_TOKEN" \
+            --data-binary "$payload" 2>/dev/null || true)
+          case "$code" in
+            2??) echo "Tally release marker added (HTTP $code)" ;;
+            *) echo "::error title=Tally release marker::POST /api/releases returned HTTP ${code:-none}"; cat /tmp/tally-release-response 2>/dev/null || true; exit 1 ;;
+          esac
