@@ -1,21 +1,15 @@
-import {
-  NextResponse,
-  type NextFetchEvent,
-  type NextRequest,
-} from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 import { crawlerReport } from "@/lib/tally-crawl";
 
-/** Report a crawler that never runs JavaScript to Tally (fire and forget, without blocking the page). */
-export function proxy(request: NextRequest, event: NextFetchEvent) {
+/** Report a crawler that never runs JavaScript to Tally (best effort, before the page is answered). */
+export async function proxy(request: NextRequest) {
   const report = crawlerReport(
     process.env.TALLY_CRAWL_TOKEN,
     request.headers.get("user-agent") ?? "",
     request.nextUrl.pathname + request.nextUrl.search,
   );
-  if (report) {
-    event.waitUntil(fetch(report.url, report.init).catch(() => {}));
-  }
+  if (report) await fetch(report.url, report.init).catch(() => {});
   return NextResponse.next();
 }
 
