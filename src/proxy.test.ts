@@ -1,15 +1,7 @@
-import { NextRequest, type NextFetchEvent } from "next/server";
+import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { proxy } from "./proxy";
-
-function event() {
-  const waiting: Promise<unknown>[] = [];
-  return {
-    event: { waitUntil: (p: Promise<unknown>) => waiting.push(p) },
-    waiting,
-  };
-}
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -17,19 +9,15 @@ afterEach(() => {
 });
 
 describe("proxy (Tally crawler beacon)", () => {
-  it("reports a crawler to Tally in the background", async () => {
+  it("reports a crawler to Tally before answering", async () => {
     vi.stubEnv("TALLY_CRAWL_TOKEN", "tcr_test");
     const fetchMock = vi.fn(() => Promise.resolve(new Response()));
     vi.stubGlobal("fetch", fetchMock);
-    const { event: e, waiting } = event();
-
-    const res = proxy(
+    const res = await proxy(
       new NextRequest("https://jordangarcia.me/articles?ref=x", {
         headers: { "user-agent": "ClaudeBot/1.0" },
       }),
-      e as unknown as NextFetchEvent,
     );
-    await Promise.all(waiting);
 
     expect(res.headers.get("x-middleware-next")).toBe("1");
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -45,23 +33,21 @@ describe("proxy (Tally crawler beacon)", () => {
     });
   });
 
-  it("does nothing for a normal browser or without a token", () => {
+  it("does nothing for a normal browser or without a token", async () => {
     const fetchMock = vi.fn(() => Promise.resolve(new Response()));
     vi.stubGlobal("fetch", fetchMock);
     const normal = "Mozilla/5.0 (Macintosh) Chrome/120.0.0.0 Safari/537.36";
     vi.stubEnv("TALLY_CRAWL_TOKEN", "tcr_test");
-    proxy(
+    await proxy(
       new NextRequest("https://jordangarcia.me/", {
         headers: { "user-agent": normal },
       }),
-      event().event as unknown as NextFetchEvent,
     );
     vi.stubEnv("TALLY_CRAWL_TOKEN", "");
-    proxy(
+    await proxy(
       new NextRequest("https://jordangarcia.me/", {
         headers: { "user-agent": "GPTBot/1.0" },
       }),
-      event().event as unknown as NextFetchEvent,
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });
