@@ -11,7 +11,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 15_000 },
   use: {
-    baseURL: "http://localhost:3100",
+    baseURL: "http://localhost:3112",
     trace: "retain-on-failure",
     ...devices["Desktop Chrome"],
     // CI uses the Google Chrome preinstalled on the runner (no browser download);
@@ -19,8 +19,8 @@ export default defineConfig({
     ...(CI ? { channel: "chrome" } : {}),
   },
   webServer: {
-    command: "bun run dev -- --port 3100",
-    url: "http://localhost:3100",
+    command: "bun run dev -- --port 3112",
+    url: "http://localhost:3112",
     reuseExistingServer: !CI,
     timeout: 120_000,
     stdout: "ignore",
