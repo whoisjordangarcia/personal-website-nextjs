@@ -25,7 +25,7 @@ describe("proxy (Tally crawler beacon)", () => {
       string,
       RequestInit,
     ];
-    expect(url).toBe("https://tally.arickho.workers.dev/api/crawl");
+    expect(url).toBe("https://tally.sahgood.com/api/crawl");
     expect(JSON.parse(init.body as string)).toMatchObject({
       site: "fc443b28-935e-4441-8347-83a4ad6cd7d8",
       ua: "ClaudeBot/1.0",
