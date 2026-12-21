@@ -6,7 +6,7 @@ describe("Tally crawler beacon", () => {
   it("reports a crawler with the per-site token", () => {
     const report = crawlerReport("tcr_secret", "GPTBot/1.0", "/articles");
     expect(report).toEqual({
-      url: "https://tally.sahgood.com/api/crawl",
+      url: "https://tally.arickho.workers.dev/api/crawl",
       init: {
         method: "POST",
         headers: {

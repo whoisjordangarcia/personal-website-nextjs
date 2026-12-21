@@ -23,7 +23,7 @@ export function crawlerReport(
 ): CrawlReport | null {
   if (!token || !CRAWLER_UA_RE.test(ua)) return null;
   return {
-    url: "https://tally.sahgood.com/api/crawl",
+    url: "https://tally.arickho.workers.dev/api/crawl",
     init: {
       method: "POST",
       headers: {
