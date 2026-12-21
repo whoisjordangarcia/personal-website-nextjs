@@ -48,3 +48,7 @@ yarn-error.log*
 
 # design specs / plans stay local
 /docs/specs/
+
+# Playwright
+test-results
+playwright-report
