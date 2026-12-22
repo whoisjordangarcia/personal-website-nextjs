@@ -27,12 +27,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - uses: oven-sh/setup-bun@v2
-      - name: Cache bun install cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
+      # No install cache: restoring and saving it took longer than the download it saves.
       - run: bun install --frozen-lockfile
       # Playwright uses the Google Chrome preinstalled on ubuntu-24.04 (channel "chrome"): no browser download.
       - run: bun run test:e2e
