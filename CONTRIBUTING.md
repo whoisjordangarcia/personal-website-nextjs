@@ -12,8 +12,8 @@ Thank you for your interest in contributing to this project!
 ## Code Quality
 
 `bun install` points git at `.githooks/`, whose pre-commit hook runs oxfmt and
-oxlint on the staged files and then the unit tests. Before opening a pull
-request, run everything else in one go:
+oxlint on the staged files, then typecheck, unit tests and build. Before opening
+a pull request, run the full gate:
 
 ```bash
 bun run prepr
