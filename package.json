@@ -21,7 +21,7 @@
     "precommit": "bun run format:check && bun run lint && bun run test:unit",
     "prepr": "bash scripts/prepr.sh",
     "prepare": "git config extensions.worktreeConfig true && git config --worktree core.hooksPath .githooks || true",
-    "test:e2e": "playwright test"
+    "test:e2e": "bun run build && playwright test"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
