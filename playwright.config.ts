@@ -12,14 +12,15 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   use: {
     baseURL: "http://localhost:3112",
-    trace: "retain-on-failure",
+    trace: CI ? "on-first-retry" : "retain-on-failure",
     ...devices["Desktop Chrome"],
     // CI uses the Google Chrome preinstalled on the runner (no browser download);
     // locally, Playwright's own Chromium.
     ...(CI ? { channel: "chrome" } : {}),
   },
   webServer: {
-    command: "bun run dev -- --port 3112",
+    // The production build, which `bun run test:e2e` makes first: no compiling pages mid-test.
+    command: "bun run start -- --port 3112",
     url: "http://localhost:3112",
     reuseExistingServer: !CI,
     timeout: 120_000,
