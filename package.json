@@ -20,7 +20,7 @@
     "test:coverage": "vitest run --coverage",
     "precommit": "bun run format:check && bun run lint && bun run test:unit",
     "prepr": "bash scripts/prepr.sh",
-    "prepare": "git config core.hooksPath .githooks || true",
+    "prepare": "git config extensions.worktreeConfig true && git config --worktree core.hooksPath .githooks || true",
     "test:e2e": "bun run build && playwright test"
   },
   "dependencies": {

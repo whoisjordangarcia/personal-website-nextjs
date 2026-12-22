@@ -15,15 +15,15 @@ owner's choice; it stays there). No API and no database: it is all static pages.
 - `bun run dev` (`next dev`) · `bun run build` (`next build`) · `bun run start` (serve the build locally)
 - `bun run typecheck` (TypeScript 7 `tsc --noEmit`) · `bun run lint` (oxlint `--deny-warnings`) ·
   `bun run format` / `format:check` (oxfmt) · `bun run knip`
-- `bun run test:unit` (vitest + happy-dom) · `bun run test:coverage` (counts every `src` file) · no e2e suite yet
+- `bun run test:unit` (vitest + happy-dom) · `bun run test:coverage` (counts every `src` file) · `bun run test:e2e` (Playwright)
 - `bun run prepr`
 
 ## Before committing / before a PR
 
-- `bun install` sets `core.hooksPath=.githooks`; the pre-commit hook checks oxfmt + oxlint on **staged files only**,
-  then runs the unit tests. Don't bypass it with `--no-verify`.
-- Run `bun run prepr` before opening a PR (precommit, knip, typecheck, build).
-- CI runs only the `check` job (typecheck, unit, build). Vercel builds every PR as a preview and deploys `main`
+- `.githooks/pre-commit` (installed per worktree by `bun install`) runs oxfmt + oxlint on **staged files only**, then
+  typecheck, unit tests and build. Fix failures; never `--no-verify`.
+- Run `bun run prepr` before opening a PR. PRs use `.github/pull_request_template.md`.
+- CI runs only E2E (Playwright). Vercel builds every PR as a preview and deploys `main`
   from git; nothing in CI deploys.
 - Conventional commits (`feat:`, `fix:`, `chore:`, `content:`, ...). Lint passing does not mean formatting passes.
 
@@ -55,7 +55,6 @@ owner's choice; it stays there). No API and no database: it is all static pages.
 - Security headers live in `src/lib/security-headers.mjs` (wired in `next.config.js`). If a CSP `script-src` is
   ever added, allow `https://tally.sahgood.com` and the inline theme/font boot scripts.
 - JSX text apostrophes: use `&rsquo;`/`&apos;`. Colors: Catppuccin CSS variables (`text-(--ctp-*)`).
-- `bun install` in any worktree rewrites the **shared** `core.hooksPath`, which also changes the other worktrees.
 
 ## Owner-only actions
 
