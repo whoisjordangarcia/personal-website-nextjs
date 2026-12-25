@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { env } from "@/env";
+import { SITE_URL } from "@/lib/site";
 
 declare global {
   interface Window {
@@ -37,6 +38,8 @@ function isExternalLink(href: string): boolean {
 
 const TALLY_SCRIPT_URL = "https://tally.sahgood.com/script.js";
 const TALLY_WEBSITE_ID = "fc443b28-935e-4441-8347-83a4ad6cd7d8";
+// Keeps localhost and Vercel previews out of the stats.
+const TALLY_DOMAINS = new URL(SITE_URL).hostname;
 
 export function Analytics() {
   // Tally (self-hosted, Umami-compatible). Public values, so they live in code rather than in
@@ -122,6 +125,7 @@ export function Analytics() {
     <Script
       src={scriptUrl}
       data-website-id={websiteId}
+      data-domains={TALLY_DOMAINS}
       strategy="afterInteractive"
     />
   );
