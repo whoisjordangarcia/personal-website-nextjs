@@ -24,7 +24,8 @@ export function isVariant(v: unknown): v is Variant {
 }
 
 // Tiny external store: this visit's choice, else ?ui=, else the agent skin.
-// The server snapshot comes from searchParams, so ?ui= is in the HTML.
+// The page is static, so its HTML is always the agent skin and ?ui= switches
+// it as soon as the page hydrates.
 const listeners = new Set<() => void>();
 function subscribe(cb: () => void) {
   listeners.add(cb);
@@ -50,14 +51,11 @@ function setVariant(next: Variant) {
  * focus is on the page itself so it never hijacks keyboard navigation.
  */
 export default function HomeVariant({
-  initial,
   agent,
   opencode,
   articles,
   git,
 }: {
-  /** What the server rendered (from ?ui=); hydration starts here. */
-  initial: Variant;
   agent: React.ReactNode;
   opencode: React.ReactNode;
   /** For the interactive prompt's "ls" / "open" commands. */
@@ -68,7 +66,7 @@ export default function HomeVariant({
   const variant = React.useSyncExternalStore(
     subscribe,
     getSnapshot,
-    () => initial,
+    () => DEFAULT_VARIANT,
   );
 
   const cycle = React.useCallback(() => {

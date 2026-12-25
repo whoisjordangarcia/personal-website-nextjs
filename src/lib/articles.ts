@@ -19,8 +19,8 @@ export type Article = {
 
 /**
  * Path of an article source. The default branch is statically scoped so
- * Next's file tracing ships only src/content/articles with the server (the
- * homepage reads them per request); tests pass their own `dir`.
+ * Next's file tracing ships only src/content/articles with the server; tests
+ * pass their own `dir`.
  */
 function sourcePath(file: string, dir?: string): string {
   return dir
