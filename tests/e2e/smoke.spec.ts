@@ -16,6 +16,20 @@ test("home renders and articles flow opens a post", async ({ page }) => {
   await expect(page.locator("main h1")).toBeVisible();
 });
 
+test("home is prerendered, and ?ui=opencode still opens that skin", async ({
+  page,
+  request,
+}) => {
+  const home = await request.get("/");
+  expect(home.headers()["cache-control"]).toContain("s-maxage");
+
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/?ui=opencode");
+  await expect(page.locator('[data-variant="opencode"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("home and articles have no horizontal overflow on mobile", async ({
   page,
 }) => {

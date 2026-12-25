@@ -28,12 +28,8 @@ export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
 };
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<{ ui?: string | string[] }>;
-}) {
-  const { ui } = await searchParams;
+// No searchParams here: reading them would render the page on every request.
+export default async function Home() {
   const articles = (await getAllArticles())
     .slice(0, 3)
     .map(({ title, slug, date }) => ({ title, slug, date }));
@@ -43,7 +39,6 @@ export default async function Home({
       <JsonLd data={homeJsonLd()} />
       <h1 className="sr-only">Jordan Garcia — Senior Software Engineer</h1>
       <HomeVariant
-        initial={ui === "opencode" ? "opencode" : "agent"}
         agent={<AgentTerminal articles={articles} />}
         opencode={<OpencodeTranscript articles={articles} />}
         articles={articles}
