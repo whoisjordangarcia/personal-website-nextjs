@@ -1,6 +1,6 @@
 import { beforeEach, describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, waitFor } from "@testing-library/react";
+import { setupUser, useFakeClock } from "@/test/fake-clock";
 import OpencodeTranscript from "./OpencodeTranscript";
 import OpencodeConsole from "./OpencodeConsole";
 
@@ -36,6 +36,8 @@ describe("OpencodeTranscript", () => {
 });
 
 describe("OpencodeConsole", () => {
+  useFakeClock();
+
   it("renders the session sidebar with context, MCP and todo", () => {
     render(<OpencodeConsole articles={articles} onCycle={vi.fn()} />);
     const sidebar = screen.getByRole("complementary", {
@@ -47,7 +49,7 @@ describe("OpencodeConsole", () => {
   });
 
   it("answers commands and shows the model in the footer", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<OpencodeConsole articles={articles} onCycle={vi.fn()} />);
 
     await user.type(screen.getByLabelText("Ask the agent"), "/ls{Enter}");
@@ -65,7 +67,7 @@ describe("OpencodeConsole", () => {
   });
 
   it("has a visible theme button", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     const onConfig = vi.fn();
     render(
       <OpencodeConsole
@@ -80,7 +82,7 @@ describe("OpencodeConsole", () => {
   });
 
   it("toggles the build/plan badge", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<OpencodeConsole articles={articles} onCycle={vi.fn()} />);
 
     await user.click(screen.getByRole("button", { name: /Mode: build/ }));
@@ -90,12 +92,12 @@ describe("OpencodeConsole", () => {
   });
 
   it("switches skins on /skin", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     const onCycle = vi.fn();
     render(<OpencodeConsole articles={articles} onCycle={onCycle} />);
 
     await user.type(screen.getByLabelText("Ask the agent"), "/skin{Enter}");
-    await vi.waitFor(() => expect(onCycle).toHaveBeenCalledOnce(), {
+    await waitFor(() => expect(onCycle).toHaveBeenCalledOnce(), {
       timeout: 3000,
     });
   });

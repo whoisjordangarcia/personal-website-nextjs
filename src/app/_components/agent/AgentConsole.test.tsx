@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, waitFor } from "@testing-library/react";
+import { setupUser, useFakeClock } from "@/test/fake-clock";
 import AgentConsole from "./AgentConsole";
 
 const articles = [
@@ -8,8 +8,10 @@ const articles = [
 ];
 
 describe("AgentConsole", () => {
+  useFakeClock();
+
   it("answers a typed command after a short think", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<AgentConsole articles={articles} onCycle={vi.fn()} />);
 
     await user.type(screen.getByLabelText("Ask the agent"), "ls{Enter}");
@@ -28,7 +30,7 @@ describe("AgentConsole", () => {
   });
 
   it("shows links when asked", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<AgentConsole articles={articles} onCycle={vi.fn()} />);
 
     await user.type(screen.getByLabelText("Ask the agent"), "links{Enter}");
@@ -43,19 +45,19 @@ describe("AgentConsole", () => {
   });
 
   it("switches skins on the skin command", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     const onCycle = vi.fn();
     render(<AgentConsole articles={articles} onCycle={onCycle} />);
 
     await user.type(screen.getByLabelText("Ask the agent"), "skin{Enter}");
 
-    await vi.waitFor(() => expect(onCycle).toHaveBeenCalledOnce(), {
+    await waitFor(() => expect(onCycle).toHaveBeenCalledOnce(), {
       timeout: 3000,
     });
   });
 
   it("downgrades the model when intent detection 'fails'", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<AgentConsole articles={articles} onCycle={vi.fn()} />);
     expect(screen.getByText("Fable 4")).toBeInTheDocument();
 
@@ -70,7 +72,7 @@ describe("AgentConsole", () => {
   });
 
   it("has a visible config button for the theme menu", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     const onConfig = vi.fn();
     render(
       <AgentConsole
@@ -85,7 +87,7 @@ describe("AgentConsole", () => {
   });
 
   it("clears the conversation", async () => {
-    const user = userEvent.setup();
+    const user = setupUser();
     render(<AgentConsole articles={articles} onCycle={vi.fn()} />);
     const input = screen.getByLabelText("Ask the agent");
 
